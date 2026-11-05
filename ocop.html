@@ -1,0 +1,1353 @@
+<!DOCTYPE html>
+<html lang="vi" class="h-full bg-slate-50">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cổng Thông Tin & Thương Mại Điện Tử OCOP Miền Tây</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Be Vietnam Pro & Plus Jakarta Sans -->
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                            800: '#065f46',
+                            900: '#064e3b',
+                        },
+                        sun: {
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Be Vietnam Pro"', '"Plus Jakarta Sans"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: #f1f5f9; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #10b981; border-radius: 4px; }
+        .glass-header { background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(12px); }
+        .card-hover { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+        .card-hover:hover { transform: translateY(-4px); box-shadow: 0 20px 25px -5px rgba(5, 150, 105, 0.1), 0 8px 10px -6px rgba(5, 150, 105, 0.05); }
+
+         /*cho thanh chữ chạy vòng lặp*/
+        @keyframes marquee {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
+        }
+        .animate-marquee {
+            display: flex;
+            width: max-content;
+            animation: marquee 150s linear infinite;
+        }
+        .animate-marquee:hover {
+            animation-play-state: paused;
+        }
+    </style>
+</head>
+<body class="h-full font-sans text-slate-800 flex flex-col bg-emerald-50/20">
+
+    <!-- HEADER / NAVIGATION BAR -->
+    <header class="sticky top-0 z-40 bg-white/95 border-b border-emerald-100 shadow-sm glass-header">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                
+               <!-- BRAND LOGO OCOP -->
+                <div class="flex items-center space-x-3.5 cursor-pointer group" onclick="switchTab('public')">
+                    <div class="w-14 h-14 rounded-full overflow-hidden shadow-md shadow-emerald-500/10 border border-amber-100/60 group-hover:scale-105 transition-transform duration-300 flex items-center justify-center bg-white">
+                        <img src="logo.jpg" 
+                             alt="OCOP Logo" 
+                             class="w-full h-full object-cover"
+                             onerror="this.onerror=null; this.src='logo.png'; if(!this.src.endsWith('.jpeg')) this.src='logo ocop.jpg';">
+                    </div>
+                    <div>
+                        <div class="flex items-center space-x-2">
+                           <span class="font-black text-2xl tracking-tight bg-gradient-to-r from-emerald-800 via-emerald-700 to-teal-700 bg-clip-text text-transparent">OCOP</span>
+            <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold uppercase tracking-widest border border-emerald-200">MIỀN TÂY</span>
+        </div>
+        <span class="text-[11px] font-bold text-emerald-600 block tracking-wide uppercase">Vĩnh Long • Trà Vinh • Bến Tre</span>
+    </div>
+</div>
+
+                <!-- Desktop Main Navigation -->
+                <nav class="hidden lg:flex items-center space-x-2">
+                    <button onclick="switchTab('public')" id="nav-public" class="px-4 py-2.5 rounded-xl text-xs font-bold transition-all text-emerald-700 bg-emerald-50">
+                        <i class="fa-solid fa-store mr-2"></i>Trang Sản Phẩm
+                    </button>
+                    <button onclick="handleProtectedNavigation('producer')" id="nav-producer" class="px-4 py-2.5 rounded-xl text-xs font-bold text-slate-600 hover:text-emerald-700 hover:bg-emerald-50/60 transition-all">
+                        <i class="fa-solid fa-cloud-arrow-up mr-2"></i>Kênh Nhà Sản Xuất
+                    </button>
+                    <button onclick="handleProtectedNavigation('admin')" id="nav-admin" class="px-4 py-2.5 rounded-xl text-xs font-bold text-slate-600 hover:text-emerald-700 hover:bg-emerald-50/60 transition-all relative">
+                        <i class="fa-solid fa-user-shield mr-2"></i>Hội Đồng Quản Trị
+                        <span id="badge-pending" class="hidden absolute -top-1 -right-1 bg-amber-500 text-white text-[10px] font-black w-5 h-5 rounded-full flex items-center justify-center shadow-sm">0</span>
+                    </button>
+                </nav>
+
+                <!-- Auth Action Button -->
+                <div class="flex items-center space-x-3">
+                    <div id="auth-guest-box">
+                        <button onclick="openLoginModal()" class="inline-flex items-center space-x-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white text-xs font-bold shadow-md shadow-emerald-600/20 transition transform active:scale-95">
+                            <i class="fa-solid fa-right-to-bracket"></i>
+                            <span>Đăng Nhập</span>
+                        </button>
+                    </div>
+
+                    <div id="auth-user-box" class="hidden flex items-center space-x-3">
+                        <div class="text-right hidden sm:block">
+                            <p id="logged-user-name" class="text-xs font-extrabold text-slate-800">Tên người dùng</p>
+                            <span id="logged-user-role" class="inline-block px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 text-[10px] font-black uppercase">Role</span>
+                        </div>
+                        <button onclick="logout()" title="Đăng xuất" class="w-10 h-10 rounded-xl bg-slate-100 hover:bg-rose-50 text-slate-500 hover:text-rose-600 flex items-center justify-center transition border border-slate-200">
+                            <i class="fa-solid fa-power-off"></i>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </header>
+
+    <!-- MOBILE NAVIGATION BOTTOM FIX -->
+    <div class="lg:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-slate-200 z-40 px-4 py-2 flex justify-around shadow-2xl">
+        <button onclick="switchTab('public')" id="m-nav-public" class="flex flex-col items-center text-emerald-600">
+            <i class="fa-solid fa-store text-lg"></i>
+            <span class="text-[10px] font-bold mt-0.5">Sản phẩm</span>
+        </button>
+        <button onclick="handleProtectedNavigation('producer')" id="m-nav-producer" class="flex flex-col items-center text-slate-400">
+            <i class="fa-solid fa-cloud-arrow-up text-lg"></i>
+            <span class="text-[10px] font-bold mt-0.5">Đăng bài</span>
+        </button>
+        <button onclick="handleProtectedNavigation('admin')" id="m-nav-admin" class="flex flex-col items-center text-slate-400">
+            <i class="fa-solid fa-user-shield text-lg"></i>
+            <span class="text-[10px] font-bold mt-0.5">Quản trị</span>
+        </button>
+    </div>
+
+    <!-- MAIN APP CONTENT -->
+    <main class="flex-grow pb-16">
+
+    <!--CHỮ CHẠY VÒNG LẶP SẢN PHẨM OCOP-->
+        <div class="w-full bg-[#FDE047] border-b border-amber-300 overflow-hidden py-2.5 shadow-inner">
+            <div class="animate-marquee flex items-center space-x-6 text-xs font-black text-slate-800" id="marquee-content">
+                /*Dữ liệu render bằng JavaScript*/ 
+            </div>
+        </div>
+
+        <!-- VIEW 1: PUBLIC PRODUCTS PORTAL -->
+        <section id="view-public" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Hero Banner với Ảnh Nền OCOP & Lớp Phủ Trong Suốt -->
+            <div class="relative rounded-3xl overflow-hidden text-white p-8 sm:p-12 mb-10 shadow-xl border border-emerald-600/30">
+                
+                /*Tấm ảnh nền OCOP nằm dưới cùng*/
+                <img src="hihi.webp" 
+                     alt="OCOP Banner Background" 
+                     class="absolute inset-0 w-full h-full object-cover object-center"
+                     onerror="this.src='https://images.unsplash.com/photo-1611080626919-7cf5a9dbab5b?w=1200&auto=format&fit=crop'">
+
+                <!-- 2. Lớp phủ xanh lá sẫm trong suốt (Overlay) giúp chữ nổi bật và dễ đọc -->
+                <div class="absolute inset-0 bg-gradient-to-r from-emerald-950/85 via-emerald-900/75 to-slate-900/65 backdrop-blur-[1px]"></div>
+
+                <!-- 3. Nội dung chữ hiển thị phía trên -->
+                <div class="relative z-10 max-w-3xl">
+                    <div class="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-emerald-900/80 border border-emerald-400/40 text-sun-400 text-xs font-bold mb-4 backdrop-blur-md">
+                        <i class="fa-solid fa-award"></i>
+                        <span>CỔNG THƯƠNG MẠI & QUẢNG BÁ NÔNG SẢN CHÍNH THỨC</span>
+                    </div>
+
+                    <h1 class="text-3xl sm:text-5xl font-black tracking-tight text-white mb-4 leading-tight drop-shadow-md">
+                        Tôn Vinh Đặc Sản OCOP Cấp Tỉnh Miền Tây
+                    </h1>
+
+                    <p class="text-slate-100 text-xs sm:text-sm leading-relaxed mb-8 max-w-2xl font-normal drop-shadow">
+                        Kết nối tiêu thụ sản phẩm nông nghiệp, thực phẩm chế biến và làng nghề thủ công tiêu biểu từ 3 tỉnh <strong class="text-sun-400 font-bold">Vĩnh Long, Trà Vinh & Bến Tre</strong>.
+                    </p>
+
+                    <!-- Thống kê số liệu -->
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-white/20 max-w-md">
+                        <div>
+                            <p class="text-2xl sm:text-3xl font-black text-sun-400">45</p>
+                            <p class="text-[11px] text-slate-200 font-medium">Sản phẩm đạt chuẩn</p>
+                        </div>
+                        <div>
+                            <p class="text-2xl sm:text-3xl font-black text-white">03</p>
+                            <p class="text-[11px] text-slate-200 font-medium">Tỉnh thành liên kết</p>
+                        </div>
+                        <div>
+                            <p class="text-2xl sm:text-3xl font-black text-sun-400">100%</p>
+                            <p class="text-[11px] text-slate-200 font-medium">Đã thẩm định</p>
+                        </div>
+                    </div>
+                </div>
+            </div> 
+
+            <!-- Filters & Search Toolbar -->
+            <div class="bg-white p-5 rounded-3xl shadow-sm border border-emerald-100 mb-8 space-y-4">
+                <div class="flex items-center space-x-2 overflow-x-auto pb-2 custom-scrollbar">
+                    <button onclick="setProvinceFilter('ALL')" id="tab-prov-ALL" class="px-5 py-2.5 rounded-2xl text-xs font-bold whitespace-nowrap transition bg-emerald-600 text-white shadow-sm">
+                        Tất Cả Sản Phẩm (45)
+                    </button>
+                    <button onclick="setProvinceFilter('Vĩnh Long')" id="tab-prov-Vĩnh Long" class="px-5 py-2.5 rounded-2xl text-xs font-bold whitespace-nowrap transition bg-slate-100 text-slate-600 hover:bg-emerald-50 hover:text-emerald-700">
+                        <i class="fa-solid fa-location-dot text-emerald-600 mr-1.5"></i>Vĩnh Long (15)
+                    </button>
+                    <button onclick="setProvinceFilter('Trà Vinh')" id="tab-prov-Trà Vinh" class="px-5 py-2.5 rounded-2xl text-xs font-bold whitespace-nowrap transition bg-slate-100 text-slate-600 hover:bg-emerald-50 hover:text-emerald-700">
+                        <i class="fa-solid fa-location-dot text-emerald-600 mr-1.5"></i>Trà Vinh (15)
+                    </button>
+                    <button onclick="setProvinceFilter('Bến Tre')" id="tab-prov-Bến Tre" class="px-5 py-2.5 rounded-2xl text-xs font-bold whitespace-nowrap transition bg-slate-100 text-slate-600 hover:bg-emerald-50 hover:text-emerald-700">
+                        <i class="fa-solid fa-location-dot text-emerald-600 mr-1.5"></i>Bến Tre (15)
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-3 pt-1">
+                    <div class="md:col-span-7 relative">
+                        <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                        <input type="text" id="search-input" oninput="applyFilters()" placeholder="Tìm theo tên sản phẩm, hợp tác xã, cơ sở sản xuất..." 
+                            class="w-full pl-11 pr-4 py-3 rounded-2xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent text-xs font-medium bg-slate-50/50">
+                    </div>
+
+                    <div class="md:col-span-3">
+                        <select id="filter-stars" onchange="applyFilters()" class="w-full px-4 py-3 rounded-2xl border border-slate-200 bg-slate-50/50 text-xs font-bold text-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                            <option value="ALL">Tất cả xếp hạng sao</option>
+                            <option value="5 sao">⭐⭐⭐⭐⭐ OCOP 5 Sao</option>
+                            <option value="4 sao">⭐⭐⭐⭐ OCOP 4 Sao</option>
+                            <option value="3 sao">⭐⭐⭐ OCOP 3 Sao</option>
+                        </select>
+                    </div>
+
+                    <div class="md:col-span-2">
+                        <button onclick="resetFilters()" class="w-full py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-bold transition flex items-center justify-center space-x-2">
+                            <i class="fa-solid fa-rotate-left"></i>
+                            <span>Đặt lại</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats Bar -->
+            <div class="flex items-center justify-between mb-6 px-1">
+                <p class="text-xs sm:text-sm font-bold text-slate-600">
+                    Hiển thị <span id="product-count" class="text-emerald-700 font-extrabold">0</span> sản phẩm chứng nhận
+                </p>
+                <div class="text-xs text-slate-400 flex items-center">
+                    <i class="fa-solid fa-circle-check text-emerald-600 mr-1.5"></i>Dữ liệu cập nhật liên tục
+                </div>
+            </div>
+
+            <!-- Products Dynamic Grid -->
+            <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
+
+            <!-- Empty State -->
+            <div id="empty-state" class="hidden text-center py-16 bg-white rounded-3xl border border-dashed border-slate-300">
+                <div class="w-16 h-16 bg-emerald-50 text-emerald-600 rounded-2xl flex items-center justify-center mx-auto mb-3 text-2xl">
+                    <i class="fa-solid fa-box-open"></i>
+                </div>
+                <h3 class="text-sm font-bold text-slate-800 mb-1">Không tìm thấy sản phẩm phù hợp</h3>
+                <p class="text-xs text-slate-500">Vui lòng thử tìm kiếm lại với từ khóa khác.</p>
+            </div>
+        </section>
+
+        <!-- VIEW 2: PRODUCER PORTAL -->
+        <section id="view-producer" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="flex items-center justify-between mb-8">
+                <div>
+                    <div class="flex items-center space-x-3 mb-1">
+                        <span class="px-3 py-1 bg-emerald-100 text-emerald-800 rounded-full text-xs font-black uppercase">Nhà Sản Xuất</span>
+                        <h2 class="text-2xl font-black text-slate-900">Quản Lý & Gửi Bài Đăng OCOP</h2>
+                    </div>
+                    <p class="text-xs text-slate-500">Nơi cơ sở gửi hồ sơ công nhận sản phẩm mới tới Hội đồng thẩm định cấp tỉnh.</p>
+                </div>
+                <button onclick="openAddProductModal()" class="px-5 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-md shadow-emerald-600/20 transition flex items-center space-x-2">
+                    <i class="fa-solid fa-plus-circle"></i>
+                    <span>Tải Sản Phẩm Mới</span>
+                </button>
+            </div>
+
+            <div class="bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="p-5 border-b border-slate-100 flex items-center justify-between bg-slate-50/50">
+                    <h3 class="font-bold text-slate-800 text-sm">Danh Sách Bài Đăng Của Cơ Sở</h3>
+                    <span class="text-xs bg-emerald-100 text-emerald-800 font-bold px-3 py-1 rounded-full">Trực tuyến</span>
+                </div>
+                
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-100/70 text-[11px] font-extrabold text-slate-500 uppercase tracking-wider border-b border-slate-200">
+                                <th class="py-4 px-6">Tên sản phẩm</th>
+                                <th class="py-4 px-6">Chủ thể sản xuất</th>
+                                <th class="py-4 px-6">Nơi sản xuất</th>
+                                <th class="py-4 px-6">Phân hạng đề xuất</th>
+                                <th class="py-4 px-6">Trạng thái duyệt</th>
+                                <th class="py-4 px-6 text-right">Thao tác</th>
+                            </tr>
+                        </thead>
+                        <tbody id="producer-items-table" class="divide-y divide-slate-100 text-xs font-medium"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW 3: ADMIN PORTAL -->
+        <section id="view-admin" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="mb-8">
+                <div class="flex items-center space-x-3 mb-1">
+                    <span class="px-3 py-1 bg-amber-100 text-amber-900 rounded-full text-xs font-black uppercase">Quản Trị Viên</span>
+                    <h2 class="text-2xl font-black text-slate-900">Hội Đồng Thẩm Định & Phê Duyệt</h2>
+                </div>
+                <p class="text-xs text-slate-500">Xem xét và phê duyệt hoặc từ chối sản phẩm OCOP đăng ký từ cơ sở sản xuất.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-4 gap-4 mb-8">
+                <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm flex items-center space-x-4">
+                    <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center text-xl font-bold">
+                        <i class="fa-solid fa-hourglass-half"></i>
+                    </div>
+                    <div>
+                        <p class="text-[10px] font-bold text-slate-400 uppercase">Chờ Thẩm Định</p>
+                        <p id="stat-pending" class="text-2xl font-black text-slate-800">0</p>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm flex items-center space-x-4">
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl font-bold">
+                        <i class="fa-solid fa-circle-check"></i>
+                    </div>
+                    <div>
+                        <p class="text-[10px] font-bold text-slate-400 uppercase">Đã Duyệt Công Khai</p>
+                        <p id="stat-approved" class="text-2xl font-black text-slate-800">0</p>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm flex items-center space-x-4">
+                    <div class="w-12 h-12 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center text-xl font-bold">
+                        <i class="fa-solid fa-circle-xmark"></i>
+                    </div>
+                    <div>
+                        <p class="text-[10px] font-bold text-slate-400 uppercase">Đã Từ Chối</p>
+                        <p id="stat-rejected" class="text-2xl font-black text-slate-800">0</p>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm flex items-center space-x-4">
+                    <div class="w-12 h-12 rounded-2xl bg-teal-50 text-teal-600 flex items-center justify-center text-xl font-bold">
+                        <i class="fa-solid fa-boxes-stacked"></i>
+                    </div>
+                    <div>
+                        <p class="text-[10px] font-bold text-slate-400 uppercase">Tổng Bài Đăng</p>
+                        <p id="stat-total" class="text-2xl font-black text-slate-800">0</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden mb-8">
+                <div class="p-5 border-b border-slate-100 bg-slate-50/50 flex items-center justify-between">
+                    <h3 class="font-bold text-slate-800 text-sm">Hồ Sơ Cần Duyệt</h3>
+                    <span class="text-xs text-amber-700 bg-amber-50 font-bold px-3 py-1 rounded-full">Yêu cầu xử lý</span>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-100/70 text-[11px] font-extrabold text-slate-500 uppercase tracking-wider border-b border-slate-200">
+                                <th class="py-4 px-6">Tên sản phẩm</th>
+                                <th class="py-4 px-6">Chủ thể sản xuất</th>
+                                <th class="py-4 px-6">Tỉnh thành</th>
+                                <th class="py-4 px-6">Hạng sao</th>
+                                <th class="py-4 px-6 text-center">Xử lý Phê Duyệt</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-pending-table" class="divide-y divide-slate-100 text-xs font-medium"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="flex justify-end">
+                <button onclick="resetToDefaultData()" class="text-xs text-slate-400 hover:text-rose-600 font-bold transition flex items-center">
+                    <i class="fa-solid fa-arrow-rotate-left mr-1.5"></i> Khôi phục dữ liệu gốc sản phẩm
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-900 text-slate-400 py-10 border-t border-slate-800 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
+                <div class="flex items-center space-x-3">
+                    <div class="w-8 h-8 rounded-xl bg-emerald-600 flex items-center justify-center text-white text-xs font-bold">
+                        OCOP
+                    </div>
+                    <span class="text-sm font-bold text-slate-200">Cổng Thông Tin OCOP Miền Tây (Vĩnh Long - Trà Vinh - Bến Tre)</span>
+                </div>
+                <p class="text-xs text-slate-500">© 2026 OCOP Việt Nam. Bản quyền được bảo lưu.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODALS SECTION -->
+    <!-- LOGIN MODAL -->
+    <div id="modal-login" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative border border-slate-100">
+            <button onclick="closeLoginModal()" class="absolute right-5 top-5 text-slate-400 hover:text-slate-600 text-lg">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="text-center mb-6">
+                <div class="w-14 h-14 bg-emerald-50 text-emerald-600 rounded-2xl flex items-center justify-center mx-auto mb-3 text-2xl">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+                <h3 class="text-xl font-black text-slate-900">Đăng Nhập Hệ Thống</h3>
+                <p class="text-xs text-slate-500 mt-1">Chọn vai trò đăng nhập của bạn</p>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2 bg-slate-100 p-1.5 rounded-2xl mb-6">
+                <button onclick="setLoginRole('producer')" id="role-tab-producer" class="py-2 rounded-xl text-xs font-bold transition bg-white text-emerald-700 shadow-sm">
+                    Nhà Sản Xuất
+                </button>
+                <button onclick="setLoginRole('admin')" id="role-tab-admin" class="py-2 rounded-xl text-xs font-bold transition text-slate-600 hover:text-slate-900">
+                    Quản Trị Viên
+                </button>
+            </div>
+
+            <form onsubmit="handleLoginSubmit(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Tên tài khoản</label>
+                    <input type="text" id="login-username" required placeholder="Nhập tài khoản..." 
+                        class="w-full px-4 py-3 rounded-2xl border border-slate-200 text-xs font-medium focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Mật khẩu</label>
+                    <input type="password" id="login-password" required placeholder="Nhập mật khẩu..." 
+                        class="w-full px-4 py-3 rounded-2xl border border-slate-200 text-xs font-medium focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                </div>
+
+                <div id="login-hint-box" class="p-3 bg-emerald-50 border border-emerald-100 rounded-2xl text-[11px] text-emerald-800">
+                    <p class="font-bold mb-0.5"><i class="fa-solid fa-key mr-1"></i>Tài khoản dùng thử:</p>
+                    <p id="login-hint-text">Nhà sản xuất: <code class="font-bold">nsx</code> / Mật khẩu: <code class="font-bold">nsx123</code></p>
+                </div>
+
+                <button type="submit" class="w-full py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-md shadow-emerald-600/20 transition">
+                    Xác Nhận Đăng Nhập
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- PRODUCT DETAIL MODAL -->
+    <div id="modal-product-detail" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-3 sm:p-6">
+        <div class="bg-[#f4f6f8] rounded-3xl max-w-5xl w-full p-6 sm:p-10 shadow-2xl relative border border-slate-200 max-h-[92vh] overflow-y-auto custom-scrollbar">
+            <button onclick="closeDetailModal()" class="absolute right-6 top-6 w-9 h-9 rounded-full bg-slate-200 hover:bg-slate-300 text-slate-600 flex items-center justify-center text-lg transition z-10">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <nav class="text-xs font-medium text-slate-500 mb-6 flex items-center space-x-2">
+                <span class="hover:text-emerald-700 cursor-pointer" onclick="closeDetailModal()">Trang chủ</span>
+                <i class="fa-solid fa-chevron-right text-[9px] text-slate-400"></i>
+                <span class="hover:text-emerald-700 cursor-pointer" onclick="closeDetailModal()">Sản phẩm OCOP</span>
+                <i class="fa-solid fa-chevron-right text-[9px] text-slate-400"></i>
+                <span id="detail-breadcrumb-name" class="font-bold text-slate-800">Tên Sản Phẩm</span>
+            </nav>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+                
+                <div class="md:col-span-5 relative">
+                    <div class="relative rounded-3xl overflow-hidden shadow-lg border border-slate-200 bg-white group">
+                        <img id="detail-img" src="" alt="Detail Product" class="w-full h-80 sm:h-[400px] object-cover transition-transform duration-500 group-hover:scale-105 cursor-pointer">
+                        
+                        <div class="absolute top-4 left-4 bg-black/75 backdrop-blur-md px-3 py-1.5 rounded-full text-xs font-bold text-white flex items-center space-x-1.5 shadow-md">
+                            <span id="detail-stars-badge" class="text-amber-400 font-extrabold">OCOP 3 Sao</span>
+                            <div id="detail-stars-icons" class="text-amber-400 text-[10px] space-x-0.5">
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                            </div>
+                        </div>
+
+                        <div class="absolute bottom-4 left-4 right-4 bg-black/60 backdrop-blur-md px-3.5 py-2 rounded-xl text-white text-[11px] font-medium flex items-center space-x-2 border border-white/10">
+                            <i class="fa-solid fa-location-dot text-emerald-400"></i>
+                            <span id="detail-location" class="truncate">Địa chỉ sản xuất</span>
+                        </div>
+                    </div>
+
+                    <div id="detail-gallery" class="flex space-x-2 mt-3 overflow-x-auto pb-1"></div>
+
+                    <!-- KHỐI CHỨNG NHẬN OCOP MÀU XANH LÁ ĐẬM SẪM -->
+                    <div class="mt-4 bg-[#06231a] text-white rounded-3xl p-5 shadow-lg border border-emerald-800/40 space-y-4">
+                        <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                            <div class="flex items-center space-x-2 text-xs font-bold text-amber-400 tracking-wider">
+                                <i class="fa-solid fa-shield-halved text-sm"></i>
+                                <span>CHỨNG NHẬN OCOP</span>
+                            </div>
+                            <span id="detail-cert-badge-stars" class="bg-amber-400 text-slate-950 font-black text-xs px-3.5 py-1 rounded-full shadow-sm">
+                                3 Sao
+                            </span>
+                        </div>
+
+                        <div class="flex items-center space-x-3.5 pt-1">
+                            <div class="w-12 h-12 rounded-2xl bg-white/10 border border-white/15 flex items-center justify-center text-amber-400 text-xl flex-shrink-0">
+                                <i class="fa-solid fa-ribbon"></i>
+                            </div>
+                            <div class="space-y-1">
+                                <h4 class="font-bold text-sm text-white">Sản Phẩm OCOP Đạt Chuẩn</h4>
+                                <p id="detail-cert-desc" class="text-xs text-slate-300 leading-relaxed font-normal">
+                                    Đã được thẩm định chất lượng & cấp chứng nhận OCOP 3 sao tỉnh Vĩnh Long.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="md:col-span-7 space-y-5">
+                    <div class="text-[11px] font-extrabold uppercase tracking-widest text-emerald-700 flex items-center space-x-1.5">
+                        <span id="detail-category">SẢN PHẨM TRUYỀN THỐNG</span>
+                        <span>•</span>
+                        <span id="detail-unit">ĐẶC SẢN NÔNG NGHIỆP</span>
+                    </div>
+
+                    <h2 id="detail-title" class="text-2xl sm:text-3xl font-black text-slate-900 leading-snug">
+                        Tên sản phẩm OCOP
+                    </h2>
+
+                    <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-sm flex items-center justify-between">
+                        <div>
+                            <p class="text-[11px] font-semibold text-slate-400 mb-0.5">Giá tham khảo:</p>
+                            <p id="detail-price" class="text-2xl font-black text-emerald-600">Liên hệ</p>
+                        </div>
+                        <div class="text-right border-l border-slate-100 pl-6">
+                            <p class="text-[11px] font-semibold text-slate-400 mb-0.5">Quy cách đóng gói:</p>
+                            <p id="detail-spec" class="text-xs font-bold text-slate-800">Theo tiêu chuẩn NSX</p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2 pt-1">
+                        <p id="detail-desc" class="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
+                            Mô tả chi tiết sản phẩm...
+                        </p>
+                    </div>
+
+                    <div class="bg-emerald-50/60 rounded-2xl p-4 border border-emerald-100/80 text-xs space-y-1.5">
+                        <p class="text-slate-700">
+                            <strong class="font-bold text-slate-900">Chủ thể / Cơ sở:</strong> 
+                            <span id="detail-producer" class="text-emerald-800 font-semibold">HTX / Cơ sở sản xuất</span>
+                        </p>
+                        <p class="text-slate-700">
+                            <strong class="font-bold text-slate-900">Tỉnh thành:</strong> 
+                            <span id="detail-province" class="font-semibold">Vĩnh Long</span>
+                        </p>
+                    </div>
+
+                    <!-- KHỐI LIÊN HỆ TRỰC TIẾP CHỦ THỂ SẢN XUẤT -->
+                    <div class="bg-[#ebfbf3] border border-emerald-200/80 rounded-3xl p-5 sm:p-6 shadow-sm relative overflow-hidden">
+                        <div class="flex items-start justify-between mb-4">
+                            <div>
+                                <h4 class="font-black text-slate-900 text-base sm:text-lg">Liên Hệ Trực Tiếp Chủ Thể Sản Xuất</h4>
+                                <p class="text-xs text-slate-600 mt-1">Kết nối trực tiếp - Tìm hiểu thông tin, tư vấn nguồn gốc và chất lượng sản phẩm từ chủ thể</p>
+                            </div>
+                            <div class="text-emerald-600 text-xl sm:text-2xl ml-2">
+                                <i class="fa-regular fa-shield-check"></i>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                            <!-- Nút Gọi điện thoại -->
+                            <a href="tel:0974288781" class="flex items-center justify-center space-x-3 bg-[#319b6a] hover:bg-[#288359] text-white py-3.5 px-4 rounded-2xl transition shadow-md group">
+                                <div class="w-9 h-9 rounded-xl bg-white/20 flex items-center justify-center text-white text-lg">
+                                    <i class="fa-solid fa-phone"></i>
+                                </div>
+                                <div class="text-left">
+                                    <p class="text-[10px] uppercase font-bold tracking-wider opacity-90">Gọi điện thoại trực tiếp</p>
+                                    <p class="text-lg font-black tracking-tight leading-none">0974.288.781</p>
+                                </div>
+                            </a>
+
+                            <!-- Nút Kết nối Zalo -->
+                            <a href="https://zalo.me/0974288781" target="_blank" class="flex items-center justify-center space-x-3 bg-[#2d65f2] hover:bg-[#2354cf] text-white py-3.5 px-4 rounded-2xl transition shadow-md group">
+                                <div class="w-9 h-9 rounded-xl bg-white/20 flex items-center justify-center text-white text-lg">
+                                    <i class="fa-solid fa-comment-dots"></i>
+                                </div>
+                                <div class="text-left">
+                                    <p class="text-[10px] uppercase font-bold tracking-wider opacity-90">Chat tư vấn qua Zalo</p>
+                                    <p class="text-lg font-black tracking-tight leading-none">Kết Nối Zalo</p>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- ADD PRODUCT MODAL FOR PRODUCER -->
+    <div id="modal-add-product" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-xl w-full p-6 sm:p-8 shadow-2xl relative border border-slate-100 max-h-[90vh] overflow-y-auto custom-scrollbar">
+            <button onclick="closeAddProductModal()" class="absolute right-5 top-5 text-slate-400 hover:text-slate-600 text-lg">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="mb-6">
+                <h3 class="text-xl font-black text-slate-900">Gửi Hồ Sơ Sản Phẩm OCOP Mới</h3>
+                <p class="text-xs text-slate-500 mt-1">Điền đầy đủ thông tin sản phẩm để gửi Hội đồng duyệt bài.</p>
+            </div>
+
+            <form onsubmit="handleAddProductSubmit(event)" class="space-y-4 text-xs">
+                <div>
+                    <label class="block font-bold text-slate-700 mb-1">Tên sản phẩm OCOP *</label>
+                    <input type="text" id="add-title" required placeholder="Ví dụ: Bưởi da xanh Mỹ Hòa..." 
+                        class="w-full px-4 py-3 rounded-2xl border border-slate-200 focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">Tỉnh thành *</label>
+                        <select id="add-province" required class="w-full px-4 py-3 rounded-2xl border border-slate-200 bg-white font-bold text-slate-700 focus:ring-2 focus:ring-emerald-500">
+                            <option value="Vĩnh Long">Vĩnh Long</option>
+                            <option value="Trà Vinh">Trà Vinh</option>
+                            <option value="Bến Tre">Bến Tre</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">Hạng sao OCOP đề xuất *</label>
+                        <select id="add-rank" required class="w-full px-4 py-3 rounded-2xl border border-slate-200 bg-white font-bold text-slate-700 focus:ring-2 focus:ring-emerald-500">
+                            <option value="5 sao">5 Sao (Phân hạng Quốc gia)</option>
+                            <option value="4 sao">4 Sao (Cấp Tỉnh)</option>
+                            <option value="3 sao">3 Sao (Cấp Tỉnh)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">Chủ thể / Cơ sở sản xuất *</label>
+                        <input type="text" id="add-producer" required placeholder="Ví dụ: HTX Nông Nghiệp..." 
+                            class="w-full px-4 py-3 rounded-2xl border border-slate-200 focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">Địa chỉ / Nơi sản xuất *</label>
+                        <input type="text" id="add-location" required placeholder="Ví dụ: Huyện Tam Bình..." 
+                            class="w-full px-4 py-3 rounded-2xl border border-slate-200 focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block font-bold text-slate-700 mb-1">Hình ảnh đại diện (Link URL)</label>
+                    <input type="url" id="add-image" placeholder="https://..." 
+                        class="w-full px-4 py-3 rounded-2xl border border-slate-200 focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                    <p class="text-[10px] text-slate-400 mt-1">Để trống nếu muốn sử dụng ảnh mặc định.</p>
+                </div>
+
+                <div>
+                    <label class="block font-bold text-slate-700 mb-1">Mô tả sản phẩm</label>
+                    <textarea id="add-desc" rows="3" placeholder="Giới thiệu về hương vị, đặc điểm và quy trình sản xuất..." 
+                        class="w-full px-4 py-3 rounded-2xl border border-slate-200 focus:ring-2 focus:ring-emerald-500 focus:outline-none"></textarea>
+                </div>
+
+                <div class="pt-2 flex justify-end space-x-3">
+                    <button type="button" onclick="closeAddProductModal()" class="px-5 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold transition">
+                        Hủy
+                    </button>
+                    <button type="submit" class="px-6 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold transition shadow-md shadow-emerald-600/20">
+                        Gửi Hồ Sơ Duyệt
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- LIGHTBOX ZOOM MODAL -->
+    <div id="modal-zoom-image" class="fixed inset-0 bg-black/90 backdrop-blur-md z-50 hidden flex items-center justify-center p-4" onclick="closeZoomModal()">
+        <button onclick="closeZoomModal()" class="absolute top-5 right-5 text-white/80 hover:text-white text-3xl font-bold z-10 p-2 transition">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <button id="zoom-btn-prev" onclick="event.stopPropagation(); changeZoomImage(-1)" class="absolute left-4 sm:left-8 top-1/2 -translate-y-1/2 text-white/70 hover:text-white text-3xl sm:text-4xl p-3 bg-black/40 hover:bg-black/70 rounded-full transition z-10 focus:outline-none">
+            <i class="fa-solid fa-chevron-left"></i>
+        </button>
+
+        <img id="zoomed-image-src" src="" alt="Zoomed Product" class="max-w-full max-h-[90vh] object-contain rounded-2xl shadow-2xl transition-transform duration-300 transform scale-95" onclick="event.stopPropagation()">
+
+        <button id="zoom-btn-next" onclick="event.stopPropagation(); changeZoomImage(1)" class="absolute right-4 sm:right-8 top-1/2 -translate-y-1/2 text-white/70 hover:text-white text-3xl sm:text-4xl p-3 bg-black/40 hover:bg-black/70 rounded-full transition z-10 focus:outline-none">
+            <i class="fa-solid fa-chevron-right"></i>
+        </button>
+    </div>
+
+    <!-- NOTIFICATION TOAST -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 hidden transition-all duration-300 transform translate-y-10 opacity-0">
+        <div id="toast-body" class="px-5 py-3.5 rounded-2xl bg-slate-900 text-white text-xs font-bold shadow-2xl flex items-center space-x-3">
+            <i id="toast-icon" class="fa-solid fa-circle-check text-emerald-400 text-base"></i>
+            <span id="toast-msg">Thông báo...</span>
+        </div>
+    </div>
+
+    <!-- APPLICATION JAVASCRIPT LOGIC -->
+    <script>
+        const defaultOcopData = [
+            // VĨNH LONG (15)
+            { id: 1, title: "Bưởi năm roi Mỹ Hòa", province: "Vĩnh Long", rank: "4 sao", producer: "HTX Bưởi năm roi Mỹ Hòa", location: "TX. Bình Minh, Tỉnh Vĩnh Long", img: ["buoi1.jpg", "buoi2.jpg"], desc: "Bưởi năm roi Mỹ Hòa nổi tiếng với tép bưởi mọng nước, vị ngọt thanh không hạt." },
+            { id: 2, title: "Tàu hủ ky Mỹ Hòa", province: "Vĩnh Long", rank: "4 sao", producer: "Làng nghề / HTX Tàu hủ ky Mỹ Hòa", location: "TX. Bình Minh, Tỉnh Vĩnh Long", img: ["tauhu.jpg", "tauhu2.png"], desc: "Sản phẩm tàu hủ ky truyền thống giòn ngon, béo ngậy từ đậu nành nguyên chất." },
+            { id: 3, title: "Khoai lang tím Bình Tân", province: "Vĩnh Long", rank: "4 sao", producer: "HTX Nông nghiệp Tân Lược", location: "Huyện Bình Tân, Tỉnh Vĩnh Long", img: ["khoai1.jpeg", "khoai2.jpg", "khoai3.jpg"], desc: "Khoai lang tím chất lượng cao xuất khẩu, dẻo ngọt bùi tự nhiên." },
+            { id: 4, title: "Cam sành Phương Thúy", province: "Vĩnh Long", rank: "4 sao", producer: "Trang trại Cam sành Phương Thúy", location: "Huyện Tam Bình, Tỉnh Vĩnh Long", img: ["cam1.jpg", "cam2.jpg"], desc: "Cam sành Tam Bình vỏ mỏng mọng nước, đậm đà vị ngọt phù hợp vắt nước." },
+            { id: 5, title: "Cá thát lát rút xương Cỏ May", province: "Vĩnh Long", rank: "4 sao", producer: "HTX Thủy sản Cỏ May", location: "Huyện Long Hồ, Tỉnh Vĩnh Long", img: ["ca2.jpg"], desc: "Chế biến từ cá thát lát tươi tẩm ướp đậm đà, thịt dai ngon tự nhiên." },
+            { id: 6, title: "Bánh tráng nem Cù lao Mây", province: "Vĩnh Long", rank: "4 sao", producer: "Làng nghề Bánh tráng Cù lao Mây", location: "Huyện Trà Ôn, Tỉnh Vĩnh Long", img: "https://images.unsplash.com/photo-1505253716362-afaea1d3d1af?w=600&auto=format&fit=crop", desc: "Bánh tráng nem dẻo mịn, không rách khi cuốn, mang hương vị đặc trưng Cù Lao Mây." },
+            { id: 7, title: "Bánh phồng tôm Sơn Hà", province: "Vĩnh Long", rank: "4 sao", producer: "Cơ sở Thực phẩm Sơn Hà", location: "Huyện Tam Bình, Tỉnh Vĩnh Long", img: "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=600&auto=format&fit=crop", desc: "Bánh phồng tôm đậm đà vị tôm tự nhiên, chiên giòn xốp." },
+            { id: 8, title: "Gạch gốm đỏ mỹ nghệ Mang Thít", province: "Vĩnh Long", rank: "4 sao", producer: "Doanh nghiệp Gốm đỏ Mang Thít", location: "Huyện Mang Thít, Tỉnh Vĩnh Long", img: "https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?w=600&auto=format&fit=crop", desc: "Sản phẩm gốm đỏ độc đáo từ vương quốc lò gốm Mang Thít." },
+            { id: 9, title: "Sản phẩm đan đát mây tre Hòa Tịnh", province: "Vĩnh Long", rank: "4 sao", producer: "HTX Đan đát Hòa Tịnh", location: "Huyện Mang Thít, Tỉnh Vĩnh Long", img: "https://images.unsplash.com/photo-1590736969955-71cc94801759?w=600&auto=format&fit=crop", desc: "Thủ công mỹ nghệ mây tre đan xóm làng nghệ truyền thống thủ công tinh xảo." },
+            { id: 10, title: "Mật ong hoa nhãn An Bình", province: "Vĩnh Long", rank: "4 sao", producer: "HTX Nuôi ong Cù lao An Bình", location: "Huyện Long Hồ, Tỉnh Vĩnh Long", img: "https://images.unsplash.com/photo-1587049352847-4a222e784d38?w=600&auto=format&fit=crop", desc: "Mật ong nguyên chất từ vương quốc vườn nhãn Cù Lao An Bình." },
+            { id: 11, title: "Bánh phồng khoai lang Bình Tân", province: "Vĩnh Long", rank: "3 sao", producer: "Cơ sở Bánh phồng Thành Công", location: "Huyện Bình Tân, Tỉnh Vĩnh Long", img: "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=600&auto=format&fit=crop", desc: "Bánh phồng khoai lang chiên phồng béo ngậy ngọt dịu." },
+            { id: 12, title: "Nhãn xuồng cơm vàng Hòa Ninh", province: "Vĩnh Long", rank: "3 sao", producer: "HTX Nhãn Hòa Ninh", location: "Huyện Long Hồ, Tỉnh Vĩnh Long", img: "https://images.unsplash.com/photo-1611080626919-7cf5a9dbab5b?w=600&auto=format&fit=crop", desc: "Nhãn xuồng cơm vàng dày giòn, hương thơm ngào ngạt." },
+            { id: 13, title: "Sầu riêng Ri6 Thanh Đức", province: "Vĩnh Long", rank: "3 sao", producer: "Tổ hợp tác Sầu riêng Thanh Đức", location: "Huyện Long Hồ, Tỉnh Vĩnh Long", img: "https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=600&auto=format&fit=crop", desc: "Sầu riêng Ri6 cơm vàng hạt lép, béo béo thơm nức." },
+            { id: 14, title: "Nem chua Con Sáu Xệ", province: "Vĩnh Long", rank: "3 sao", producer: "Lò nem Con Sáu Xệ", location: "TP. Vĩnh Long, Tỉnh Vĩnh Long", img: "https://images.unsplash.com/photo-1541832676-9b763b0239ab?w=600&auto=format&fit=crop", desc: "Nem chua gia truyền Vĩnh Long vị chua chua cay cay hài hòa." },
+            { id: 15, title: "Khu du lịch sinh thái Vinh Sang", province: "Vĩnh Long", rank: "3 sao", producer: "Công ty TNHH TM Vinh Sang", location: "Huyện Long Hồ, Tỉnh Vĩnh Long", img: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600&auto=format&fit=crop", desc: "Dịch vụ du lịch sinh thái trải nghiệm sông nước vương quốc trái cây." },
+
+            // TRÀ VINH (15)
+            { id: 16, title: "Mật hoa dừa Organic Sokfarm", province: "Trà Vinh", rank: "5 sao", producer: "Công ty TNHH Trà Vinh Farm (Sokfarm)", location: "Huyện Tiểu Cần, Tỉnh Trà Vinh", img: ["mathoadua1.jpg", "mathoadua2.jpg", "mathoadua3.jpg"], desc: "Sản phẩm 5 sao Quốc gia chế biến từ mật hoa dừa tự nhiên." },
+            { id: 17, title: "Đường hoa dừa Organic Sokfarm", province: "Trà Vinh", rank: "5 sao", producer: "Công ty TNHH Trà Vinh Farm (Sokfarm)", location: "Huyện Tiểu Cần, Tỉnh Trà Vinh", img: ["duonghoadua1.png", "duonghoadua2.jpg", "duonghoadua3.png"], desc: "Đường hoa dừa tự nhiên chỉ số đường huyết thấp tốt cho sức khỏe." },
+            { id: 18, title: "Giấm mật hoa dừa Organic Sokfarm", province: "Trà Vinh", rank: "5 sao", producer: "Công ty TNHH Trà Vinh Farm (Sokfarm)", location: "Huyện Tiểu Cần, Tỉnh Trà Vinh", img: ["giammathoadua1.jpg", "giammathoadua2.jpg", "giammathoadua3.jpg"], desc: "Giấm hoa dừa ủ lên men tự nhiên giàu lợi khuẩn." },
+            { id: 19, title: "Mật hoa dừa lên men Sokfarm", province: "Trà Vinh", rank: "5 sao", producer: "Công ty TNHH Trà Vinh Farm (Sokfarm)", location: "Huyện Tiểu Cần, Tỉnh Trà Vinh", img: ["mathoadualenmen1.jpg", "mathoadualenmen2.jpg", "mathoadualenmen3.jpeg"], desc: "Thức uống lên men nhẹ thanh mát từ hoa dừa tươi." },
+            { id: 20, title: "Hạt ca cao nguyên chất Mekong", province: "Trà Vinh", rank: "5 sao", producer: "Công ty TNHH Ca cao Mekong", location: "Huyện Châu Thành, Tỉnh Trà Vinh", img: ["hatcc1.jpg", "hatcc2.jpg", "hatcc3.jpg"], desc: "Hạt ca cao Trà Vinh chất lượng chuẩn 5 sao quốc tế." },
+            { id: 21, title: "Bột ca cao nguyên chất Mekong", province: "Trà Vinh", rank: "5 sao", producer: "Công ty TNHH Ca cao Mekong", location: "Huyện Châu Thành, Tỉnh Trà Vinh", img: ["cacao2.jpg", "cacao3.jpg"], desc: "Bột ca cao nguyên chất thơm lừng giàu dinh dưỡng." },
+            { id: 22, title: "Chả hoa Năm Thụy", province: "Trà Vinh", rank: "4 sao", producer: "Cơ sở Chế biến Thực phẩm Năm Thụy", location: "TP. Trà Vinh, Tỉnh Trà Vinh", img: ["cha3.jpg", "cha1.webp", "cha2.jpg"], desc: "Chả hoa độc đáo hình bông hoa rực rỡ béo thơm ngon miệng." },
+            { id: 23, title: "Tôm khô Vinh Kim", province: "Trà Vinh", rank: "4 sao", producer: "Làng nghề / HTX Tôm khô Vinh Kim", location: "Huyện Cầu Ngang, Tỉnh Trà Vinh", img: ["tomkho1.jpg", "tomkho2.jpg", "tomkho3.jpg"], desc: "Tôm khô đặc sản Vinh Kim ngọt đậm đà danh tiếng." },
+            { id: 24, title: "Bánh tét Trà Cuôn", province: "Trà Vinh", rank: "4 sao", producer: "Cơ sở Bánh tét Trà Cuôn Hai Lý", location: "Huyện Cầu Ngang, Tỉnh Trà Vinh", img: ["banhtet1.jpg", "banhtet2.jpg", "banhtet3.jpg"], desc: "Bánh tét Trà Cuôn trứ danh với nếp dẻo nhân trứng muối thịt mỡ." },
+            { id: 25, title: "Dừa sáp Cầu Kè", province: "Trà Vinh", rank: "4 sao", producer: "HTX Dừa sáp Hòa Tân", location: "Huyện Cầu Kè, Tỉnh Trà Vinh", img: ["duasap1.jpg", "duasap2.jpg", "duasap3.jpg"], desc: "Dừa sáp Cầu Kè cơm dừa đặc quánh dẻo thơm ngậy." },
+            { id: 26, title: "Nước Mắm Rươi - Long Vinh", province: "Trà Vinh", rank: "3 sao", producer: "Doanh nghiệp TN Nước mắm Rươi", location: "Khóm Bến Chuối, Phường Duyên Hải, Tỉnh Trà Vinh", img: ["mam4.jpg"], spec: "Chai 500ml", desc: "Nước Mắm Rươi Long Vinh là sản phẩm mắm truyền thống được chế biến từ rươi biển kết hợp với muối biển, tạo nên hương vị đặc trưng của vùng ven biển Duyên Hải." },
+            { id: 27, title: "Gạo hạt ngọc rồng", province: "Trà Vinh", rank: "3 sao", producer: "HTX Nông nghiệp Long Hiệp", location: "Huyện Trà Cú, Tỉnh Trà Vinh", img: ["gao1.jpg", "gao2.jpg", "gao3.jpg"], desc: "Gạo đặc sản hạt ngọc rồng dẻo thơm hạt cơm dẻo." },
+            { id: 28, title: "Nước Màu Dừa - Cô Vui", province: "Trà Vinh", rank: "3 sao", producer: "Duyên Hải", location: "Thị xã Duyên Hải, Tỉnh Trà Vinh", img: ["nuocmau.jpg"], desc: "Nước Màu Dừa - Cô Vui là sản phẩm chế biến từ nước dừa, được cô đặc để tạo thành loại gia vị có màu nâu cánh gián và hương vị đặc trưng." },
+            { id: 29, title: "Mắm Sá Rinh", province: "Trà Vinh", rank: "3 sao", producer: "Doanh Nghiệp Tư Nhân Phong Vinh", location: "Duyên Hải, Tỉnh Trà Vinh", img: ["sarinh.jpg"], desc: "Mắm Sà Rinh Long Vinh là sản phẩm mắm truyền thống được chế biến từ cá biển kết hợp với muối và thính gạo rang." },
+            { id: 30, title: "Đồ mỹ nghệ xơ dừa Trà Vinh", province: "Trà Vinh", rank: "3 sao", producer: "Cơ sở Thủ công Mỹ nghệ Dừa", location: "Huyện Càng Long, Tỉnh Trà Vinh", img: ["mynghe.jpg", "mynghe2.jpg", "mynghe3.jpg"], desc: "Sản phẩm mỹ nghệ xơ dừa thân thiện với môi trường." },
+
+            // BẾN TRE (15)
+            { id: 31, title: "Kẹo dừa Bến Tre (Dòng xuất khẩu)", province: "Bến Tre", rank: "5 sao", producer: "Công ty TNHH Kẹo dừa Bến Tre", location: "TP. Bến Tre, Tỉnh Bến Tre", img: "https://images.unsplash.com/photo-1582058091505-f87a2e55a40f?w=600&auto=format&fit=crop", desc: "Kẹo dừa Bến Tre 5 sao Quốc gia béo ngậy ngọt dịu thơm lừng." },
+            { id: 32, title: "Dầu dừa nguyên chất Tinh Dầu Bến Tre", province: "Bến Tre", rank: "5 sao", producer: "Công ty CP Chế biến Dừa Bến Tre", location: "Huyện Châu Thành, Tỉnh Bến Tre", img: "https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?w=600&auto=format&fit=crop", desc: "Dầu dừa tinh khiết 100% ép lạnh giữ nguyên dinh dưỡng." },
+            { id: 33, title: "Thạch dừa Minh Tâm", province: "Bến Tre", rank: "4 sao", producer: "Cơ sở Chế biến Minh Tâm", location: "Huyện Giồng Trôm, Tỉnh Bến Tre", img: "https://images.unsplash.com/photo-1551024709-8f23befc6f87?w=600&auto=format&fit=crop", desc: "Thạch dừa giòn ngon mát lạnh thanh nhiệt mùa hè." },
+            { id: 34, title: "Bánh tráng Mỹ Lồng", province: "Bến Tre", rank: "4 sao", producer: "Làng nghề Bánh tráng Mỹ Lồng", location: "Huyện Giồng Trôm, Tỉnh Bến Tre", img: "https://images.unsplash.com/photo-1505253716362-afaea1d3d1af?w=600&auto=format&fit=crop", desc: "Bánh tráng dừa Mỹ Lồng nướng lên béo ngậy giòn rụm." },
+            { id: 35, title: "Bánh phồng Sơn Đốc", province: "Bến Tre", rank: "4 sao", producer: "Làng nghề Bánh phồng Sơn Đốc", location: "Huyện Giồng Trôm, Tỉnh Bến Tre", img: "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=600&auto=format&fit=crop", desc: "Bánh phồng nếp Sơn Đốc nướng giòn xốp thơm lừng." },
+            { id: 36, title: "Rượu dừa Ba Tri", province: "Bến Tre", rank: "4 sao", producer: "Doanh nghiệp Chế biến Rượu dừa", location: "Huyện Ba Tri, Tỉnh Bến Tre", img: "https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?w=600&auto=format&fit=crop", desc: "Rượu dừa ủ trong trái dừa xiêm tự nhiên thơm dịu." },
+            { id: 37, title: "Bưởi da xanh Hương Mỹ", province: "Bến Tre", rank: "4 sao", producer: "HTX Bưởi da xanh Hương Mỹ", location: "Huyện Mỏ Cày Nam, Tỉnh Bến Tre", img: "https://images.unsplash.com/photo-1611080626919-7cf5a9dbab5b?w=600&auto=format&fit=crop", desc: "Bưởi da xanh tép hồng ngọt đậm mọng nước." },
+            { id: 38, title: "Chôm chôm Chợ Lách", province: "Bến Tre", rank: "4 sao", producer: "HTX Cây giống & Trái cây Chợ Lách", location: "Huyện Chợ Lách, Tỉnh Bến Tre", img: "https://images.unsplash.com/photo-1550258987-190a2d41a8ba?w=600&auto=format&fit=crop", desc: "Chôm chôm nhãn Chợ Lách giòn ngọt tróc hạt." },
+            { id: 39, title: "Tôm khô Bến Tre", province: "Bến Tre", rank: "4 sao", producer: "HTX Thủy sản Bình Đại", location: "Huyện Bình Đại, Tỉnh Bến Tre", img: "https://images.unsplash.com/photo-1565680018434-b513d5e5fd47?w=600&auto=format&fit=crop", desc: "Tôm khô biển Bình Đại màu sắc tự nhiên vị ngọt ngào." },
+            { id: 40, title: "Nước màu dừa nguyên chất", province: "Bến Tre", rank: "4 sao", producer: "Cơ sở Chế biến Dừa Mỏ Cày", location: "Huyện Mỏ Cày Bắc, Tỉnh Bến Tre", img: "https://images.unsplash.com/photo-1589301760014-d929f3979dbc?w=600&auto=format&fit=crop", desc: "Nước màu dừa nấu 100% từ nước dừa tươi kho cá thịt tuyệt hảo." },
+            { id: 41, title: "Sản phẩm thủ công gáo dừa", province: "Bến Tre", rank: "3 sao", producer: "Cơ sở Mỹ nghệ Gáo dừa Bến Tre", location: "Huyện Châu Thành, Tỉnh Bến Tre", img: "https://images.unsplash.com/photo-1590736969955-71cc94801759?w=600&auto=format&fit=crop", desc: "Đồ dùng bát chén thìa từ gáo dừa thân thiện môi trường." },
+            { id: 42, title: "Mứt dừa non Bến Tre", province: "Bến Tre", rank: "3 sao", producer: "Cơ sở Mứt dừa Tư Luông", location: "TP. Bến Tre, Tỉnh Bến Tre", img: "https://images.unsplash.com/photo-1582058091505-f87a2e55a40f?w=600&auto=format&fit=crop", desc: "Mứt dừa non dẻo mềm béo bùi hương vị ngày Tết." },
+            { id: 43, title: "Sầu riêng Chợ Lách", province: "Bến Tre", rank: "3 sao", producer: "HTX Sầu riêng Chợ Lách", location: "Huyện Chợ Lách, Tỉnh Bến Tre", img: "https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=600&auto=format&fit=crop", desc: "Sầu riêng Chợ Lách hạt lép cơm vàng thơm lừng." },
+            { id: 44, title: "Cua biển Thạnh Phú", province: "Bến Tre", rank: "3 sao", producer: "THT Nuôi cua biển sinh thái", location: "Huyện Thạnh Phú, Tỉnh Bến Tre", img: "https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?w=600&auto=format&fit=crop", desc: "Cua biển nuôi sinh thái thịt chắc nịch gạch nhiều." },
+            { id: 45, title: "Điểm du lịch Cù lao Minh", province: "Bến Tre", rank: "3 sao", producer: "BQL Du lịch Cộng đồng Cù lao Minh", location: "Huyện Mỏ Cày Nam, Tỉnh Bến Tre", img: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600&auto=format&fit=crop", desc: "Du lịch sinh thái nghỉ dưỡng xứ dừa Cù Lao Minh." }
+        ];
+
+        let ocopDatabase = [];
+        let activeProvinceFilter = 'ALL';
+        let currentUser = null;
+        let selectedLoginRole = 'producer';
+        
+        let currentZoomImages = [];
+        let currentZoomIndex = 0;
+
+        window.onload = function() {
+            loadDatabase();
+            renderProductGrid();
+            updateAdminStats();
+            checkSession();
+            renderMarqueeTicker();
+        };
+
+        function loadDatabase() {
+            const stored = localStorage.getItem('ocop_db_v2');
+            if (stored) {
+                try {
+                    ocopDatabase = JSON.parse(stored);
+                    ocopDatabase = ocopDatabase.map(item => {
+                        const defaultItem = defaultOcopData.find(d => d.id === item.id);
+                        if (defaultItem) {
+                            return { ...item, img: defaultItem.img };
+                        }
+                        return item;
+                    });
+                    saveDatabase();
+                } catch(e) {
+                    ocopDatabase = defaultOcopData.map(item => ({ ...item, status: 'APPROVED' }));
+                    saveDatabase();
+                }
+            } else {
+                ocopDatabase = defaultOcopData.map(item => ({ ...item, status: 'APPROVED' }));
+                saveDatabase();
+            }
+        }
+
+        function saveDatabase() {
+            localStorage.setItem('ocop_db_v2', JSON.stringify(ocopDatabase));
+        }
+
+        function resetToDefaultData() {
+            if(confirm("Khôi phục toàn bộ sản phẩm gốc ban đầu?")) {
+                ocopDatabase = defaultOcopData.map(item => ({ ...item, status: 'APPROVED' }));
+                saveDatabase();
+                renderProductGrid();
+                renderProducerTable();
+                renderAdminTable();
+                updateAdminStats();
+                renderMarqueeTicker();
+                showToast("Đã khôi phục dữ liệu sản phẩm thành công!");
+            }
+        }
+
+         /*HÀM THANH CHỮ CHẠY VÒNG LẶP*/
+        function renderMarqueeTicker() {
+            const marqueeContainer = document.getElementById('marquee-content');
+            if (!marqueeContainer || !ocopDatabase.length) return;
+
+            const items = ocopDatabase.filter(i => i.status === 'APPROVED' || !i.status);
+
+            const generateItemsHtml = (list) => list.map(item => {
+                const starCount = item.rank === '5 sao' ? 5 : (item.rank === '4 sao' ? 4 : 3);
+                const starsHtml = Array(starCount).fill('<i class="fa-solid fa-star text-[9px]"></i>').join('');
+                
+                return `
+                    <div class="flex items-center space-x-2 flex-shrink-0 cursor-pointer hover:opacity-80 transition" onclick="openDetailModal(${item.id})">
+                        <span class="bg-[#064e3b] text-white px-2 py-0.5 rounded text-[10px] font-black uppercase tracking-wider">OCOP</span>
+                        <span class="bg-amber-400/80 text-amber-950 px-1.5 py-0.5 rounded text-[10px] flex items-center space-x-0.5">
+                            ${starsHtml}
+                        </span>
+                        <span class="font-extrabold text-slate-900 tracking-tight">${item.title}</span>
+                        <i class="fa-solid fa-sparkles text-amber-600 text-xs ml-3"></i>
+                    </div>
+                `;
+            }).join('');
+
+            const htmlContent = generateItemsHtml(items);
+            marqueeContainer.innerHTML = htmlContent + htmlContent;
+        }
+
+        function switchTab(viewId) {
+            document.getElementById('view-public').classList.add('hidden');
+            document.getElementById('view-producer').classList.add('hidden');
+            document.getElementById('view-admin').classList.add('hidden');
+
+            ['public', 'producer', 'admin'].forEach(tab => {
+                const navBtn = document.getElementById(`nav-${tab}`);
+                const mNavBtn = document.getElementById(`m-nav-${tab}`);
+                if (navBtn) navBtn.className = "px-4 py-2.5 rounded-xl text-xs font-bold text-slate-600 hover:text-emerald-700 hover:bg-emerald-50/60 transition-all";
+                if (mNavBtn) mNavBtn.className = "flex flex-col items-center text-slate-400";
+            });
+
+            document.getElementById(`view-${viewId}`).classList.remove('hidden');
+            
+            const activeNav = document.getElementById(`nav-${viewId}`);
+            if (activeNav) activeNav.className = "px-4 py-2.5 rounded-xl text-xs font-bold transition-all text-emerald-700 bg-emerald-50";
+            
+            const activeMNav = document.getElementById(`m-nav-${viewId}`);
+            if (activeMNav) activeMNav.className = "flex flex-col items-center text-emerald-600";
+
+            if (viewId === 'producer') renderProducerTable();
+            if (viewId === 'admin') {
+                renderAdminTable();
+                updateAdminStats();
+            }
+        }
+
+        function handleProtectedNavigation(targetRole) {
+            if (!currentUser) {
+                setLoginRole(targetRole);
+                openLoginModal();
+                showToast("Vui lòng đăng nhập để truy cập trang này!", "info");
+                return;
+            }
+
+            if (targetRole === 'admin' && currentUser.role !== 'admin') {
+                showToast("Chỉ tài khoản Quản trị (Admin) mới có quyền truy cập!", "error");
+                return;
+            }
+
+            switchTab(targetRole);
+        }
+
+        function renderProductGrid() {
+            const grid = document.getElementById('product-grid');
+            const empty = document.getElementById('empty-state');
+            const searchVal = document.getElementById('search-input').value.toLowerCase().trim();
+            const starVal = document.getElementById('filter-stars').value;
+
+            let items = ocopDatabase.filter(i => i.status === 'APPROVED' || !i.status);
+
+            if (activeProvinceFilter !== 'ALL') {
+                items = items.filter(i => i.province === activeProvinceFilter);
+            }
+
+            if (starVal !== 'ALL') {
+                items = items.filter(i => i.rank === starVal);
+            }
+
+            if (searchVal) {
+                items = items.filter(i => 
+                    i.title.toLowerCase().includes(searchVal) ||
+                    i.producer.toLowerCase().includes(searchVal) ||
+                    i.location.toLowerCase().includes(searchVal)
+                );
+            }
+
+            document.getElementById('product-count').innerText = items.length;
+
+            if (items.length === 0) {
+                grid.innerHTML = '';
+                empty.classList.remove('hidden');
+                return;
+            }
+
+            empty.classList.add('hidden');
+
+            grid.innerHTML = items.map(item => {
+                const mainImg = Array.isArray(item.img) ? item.img[0] : item.img;
+                const imgList = Array.isArray(item.img) ? item.img : [item.img];
+
+                return `
+                    <div class="bg-white rounded-3xl overflow-hidden border border-slate-100 shadow-sm card-hover flex flex-col justify-between">
+                        <div>
+                            <div class="relative h-72 overflow-hidden bg-slate-100">
+                                <img id="main-img-${item.id}" src="${mainImg}" alt="${item.title}" onclick="openDetailModal(${item.id})" class="w-full h-full object-cover transition duration-500 hover:scale-105 cursor-pointer" onerror="this.src='https://placehold.co/600x400/10b981/ffffff?text=OCOP+VN'">
+                                <span class="absolute top-3 left-3 bg-white/90 backdrop-blur-md px-3 py-1 rounded-full text-[10px] font-black text-emerald-800 uppercase shadow-sm">
+                                    <i class="fa-solid fa-location-dot mr-1 text-emerald-600"></i>${item.province}
+                                </span>
+                                <span class="absolute top-3 right-3 bg-amber-500 text-white px-2.5 py-1 rounded-full text-[10px] font-black shadow-md">
+                                    ${item.rank}
+                                </span>
+                            </div>
+
+                            ${imgList.length > 1 ? `
+                                <div class="flex space-x-1.5 p-2 bg-slate-50 border-b border-slate-100">
+                                    ${imgList.map((imgUrl) => `
+                                        <img src="${imgUrl}" 
+                                             onclick="document.getElementById('main-img-${item.id}').src='${imgUrl}'" 
+                                             class="w-10 h-8 object-cover rounded-md cursor-pointer border border-slate-200 hover:border-emerald-500 transition" 
+                                             onerror="this.src='https://placehold.co/100x100?text=OCOP'">
+                                    `).join('')}
+                                </div>
+                            ` : ''}
+
+                            <div class="p-5">
+                                <h3 class="font-bold text-slate-800 text-sm mb-1.5 line-clamp-1 cursor-pointer hover:text-emerald-600 transition" onclick="openDetailModal(${item.id})">${item.title}</h3>
+                                <p class="text-[11px] text-slate-500 mb-2 flex items-center">
+                                    <i class="fa-solid fa-building-ngo mr-1.5 text-slate-400"></i>${item.producer}
+                                </p>
+                                <p class="text-[11px] text-slate-400 flex items-center mb-3">
+                                    <i class="fa-solid fa-map-pin mr-1.5 text-slate-400"></i>${item.location}
+                                </p>
+                                <p class="text-xs text-slate-600 line-clamp-2 leading-relaxed">${item.desc}</p>
+                            </div>
+                        </div>
+                        <div class="p-5 pt-0">
+                            <button onclick="openDetailModal(${item.id})" class="w-full py-2.5 rounded-2xl bg-slate-100 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 font-bold text-xs transition flex items-center justify-center space-x-1.5">
+                                <span>Chi tiết sản phẩm</span>
+                                <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function setProvinceFilter(province) {
+            activeProvinceFilter = province;
+            ['ALL', 'Vĩnh Long', 'Trà Vinh', 'Bến Tre'].forEach(p => {
+                const btn = document.getElementById(`tab-prov-${p}`);
+                if (btn) {
+                    btn.className = (p === province)
+                        ? "px-5 py-2.5 rounded-2xl text-xs font-bold whitespace-nowrap transition bg-emerald-600 text-white shadow-sm"
+                        : "px-5 py-2.5 rounded-2xl text-xs font-bold whitespace-nowrap transition bg-slate-100 text-slate-600 hover:bg-emerald-50 hover:text-emerald-700";
+                }
+            });
+            applyFilters();
+        }
+
+        function applyFilters() {
+            renderProductGrid();
+        }
+
+        function resetFilters() {
+            document.getElementById('search-input').value = '';
+            document.getElementById('filter-stars').value = 'ALL';
+            setProvinceFilter('ALL');
+        }
+
+        function renderProducerTable() {
+            const tbody = document.getElementById('producer-items-table');
+            tbody.innerHTML = ocopDatabase.map(item => {
+                let badgeClass = "bg-amber-100 text-amber-800";
+                let statusText = "Chờ duyệt";
+                if (item.status === 'APPROVED' || !item.status) {
+                    badgeClass = "bg-emerald-100 text-emerald-800";
+                    statusText = "Đã duyệt";
+                } else if (item.status === 'REJECTED') {
+                    badgeClass = "bg-rose-100 text-rose-800";
+                    statusText = "Bị từ chối";
+                }
+
+                return `
+                    <tr class="hover:bg-slate-50/80 transition">
+                        <td class="py-4 px-6 font-bold text-slate-800">${item.title}</td>
+                        <td class="py-4 px-6 text-slate-600">${item.producer}</td>
+                        <td class="py-4 px-6 text-slate-500">${item.location} (${item.province})</td>
+                        <td class="py-4 px-6 font-bold text-amber-600">${item.rank}</td>
+                        <td class="py-4 px-6">
+                            <span class="px-3 py-1 rounded-full text-[10px] font-black uppercase ${badgeClass}">
+                                ${statusText}
+                            </span>
+                        </td>
+                        <td class="py-4 px-6 text-right">
+                            <button onclick="openDetailModal(${item.id})" class="text-slate-400 hover:text-emerald-600 font-bold text-xs">
+                                Xem
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function renderAdminTable() {
+            const tbody = document.getElementById('admin-pending-table');
+            const pendingList = ocopDatabase.filter(i => i.status === 'PENDING');
+
+            if (pendingList.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="5" class="text-center py-8 text-slate-400">Hiện không có hồ sơ nào chờ thẩm định.</td>
+                    </tr>
+                `;
+                return;
+            }
+
+            tbody.innerHTML = pendingList.map(item => `
+                <tr class="hover:bg-slate-50/80 transition">
+                    <td class="py-4 px-6 font-bold text-slate-800">${item.title}</td>
+                    <td class="py-4 px-6 text-slate-600">${item.producer}</td>
+                    <td class="py-4 px-6 text-slate-500">${item.province}</td>
+                    <td class="py-4 px-6 font-bold text-amber-600">${item.rank}</td>
+                    <td class="py-4 px-6 text-center space-x-2">
+                        <button onclick="approveProduct(${item.id})" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[11px] shadow-sm transition">
+                            <i class="fa-solid fa-check mr-1"></i>Duyệt
+                        </button>
+                        <button onclick="rejectProduct(${item.id})" class="px-3.5 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-[11px] shadow-sm transition">
+                            <i class="fa-solid fa-xmark mr-1"></i>Từ Chối
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function updateAdminStats() {
+            const pending = ocopDatabase.filter(i => i.status === 'PENDING').length;
+            const approved = ocopDatabase.filter(i => i.status === 'APPROVED' || !i.status).length;
+            const rejected = ocopDatabase.filter(i => i.status === 'REJECTED').length;
+
+            document.getElementById('stat-pending').innerText = pending;
+            document.getElementById('stat-approved').innerText = approved;
+            document.getElementById('stat-rejected').innerText = rejected;
+            document.getElementById('stat-total').innerText = ocopDatabase.length;
+
+            const badgePending = document.getElementById('badge-pending');
+            if (pending > 0) {
+                badgePending.innerText = pending;
+                badgePending.classList.remove('hidden');
+            } else {
+                badgePending.classList.add('hidden');
+            }
+        }
+
+        function approveProduct(id) {
+            const item = ocopDatabase.find(i => i.id === id);
+            if (item) {
+                item.status = 'APPROVED';
+                saveDatabase();
+                renderAdminTable();
+                updateAdminStats();
+                renderProductGrid();
+                renderMarqueeTicker();
+                showToast(`Đã phê duyệt sản phẩm "${item.title}" công khai!`);
+            }
+        }
+
+        function rejectProduct(id) {
+            const item = ocopDatabase.find(i => i.id === id);
+            if (item) {
+                item.status = 'REJECTED';
+                saveDatabase();
+                renderAdminTable();
+                updateAdminStats();
+                renderProductGrid();
+                renderMarqueeTicker();
+                showToast(`Đã từ chối bài đăng "${item.title}".`, 'info');
+            }
+        }
+
+        function openLoginModal() {
+            document.getElementById('modal-login').classList.remove('hidden');
+        }
+
+        function closeLoginModal() {
+            document.getElementById('modal-login').classList.add('hidden');
+        }
+
+        function setLoginRole(role) {
+            selectedLoginRole = role;
+            const btnProd = document.getElementById('role-tab-producer');
+            const btnAdmin = document.getElementById('role-tab-admin');
+            const hintText = document.getElementById('login-hint-text');
+
+            if (role === 'producer') {
+                btnProd.className = "py-2 rounded-xl text-xs font-bold transition bg-white text-emerald-700 shadow-sm";
+                btnAdmin.className = "py-2 rounded-xl text-xs font-bold transition text-slate-600 hover:text-slate-900";
+                hintText.innerHTML = 'Nhà sản xuất: <code class="font-bold">nsx</code> / Mật khẩu: <code class="font-bold">nsx123</code>';
+                document.getElementById('login-username').value = 'nsx';
+                document.getElementById('login-password').value = 'nsx123';
+            } else {
+                btnAdmin.className = "py-2 rounded-xl text-xs font-bold transition bg-white text-emerald-700 shadow-sm";
+                btnProd.className = "py-2 rounded-xl text-xs font-bold transition text-slate-600 hover:text-slate-900";
+                hintText.innerHTML = 'Quản trị viên: <code class="font-bold">admin</code> / Mật khẩu: <code class="font-bold">admin123</code>';
+                document.getElementById('login-username').value = 'admin';
+                document.getElementById('login-password').value = 'admin123';
+            }
+        }
+
+        function handleLoginSubmit(e) {
+            e.preventDefault();
+            const u = document.getElementById('login-username').value.trim();
+            const p = document.getElementById('login-password').value.trim();
+
+            if (selectedLoginRole === 'admin') {
+                if (u === 'admin' && p === 'admin123') {
+                    currentUser = { username: 'Quản Trị Viên OCOP', role: 'admin' };
+                    finishLogin('admin');
+                } else {
+                    showToast('Sai mật khẩu Admin! (Gợi ý: admin / admin123)', 'error');
+                }
+            } else {
+                if (u === 'nsx' && p === 'nsx123') {
+                    currentUser = { username: 'Cơ Sở Sản Xuất Miền Tây', role: 'producer' };
+                    finishLogin('producer');
+                } else {
+                    showToast('Sai mật khẩu Nhà sản xuất! (Gợi ý: nsx / nsx123)', 'error');
+                }
+            }
+        }
+
+        function finishLogin(targetTab) {
+            sessionStorage.setItem('ocop_user', JSON.stringify(currentUser));
+            updateAuthUI();
+            closeLoginModal();
+            switchTab(targetTab);
+            showToast(`Đăng nhập thành công với vai trò ${currentUser.role === 'admin' ? 'Quản Trị Viên' : 'Nhà Sản Xuất'}!`);
+        }
+
+        function checkSession() {
+            const sess = sessionStorage.getItem('ocop_user');
+            if (sess) {
+                try {
+                    currentUser = JSON.parse(sess);
+                    updateAuthUI();
+                } catch(e) {}
+            }
+        }
+
+        function logout() {
+            currentUser = null;
+            sessionStorage.removeItem('ocop_user');
+            updateAuthUI();
+            switchTab('public');
+            showToast('Đã đăng xuất tài khoản.');
+        }
+
+        function updateAuthUI() {
+            const guestBox = document.getElementById('auth-guest-box');
+            const userBox = document.getElementById('auth-user-box');
+
+            if (currentUser) {
+                guestBox.classList.add('hidden');
+                userBox.classList.remove('hidden');
+                document.getElementById('logged-user-name').innerText = currentUser.username;
+                document.getElementById('logged-user-role').innerText = currentUser.role === 'admin' ? 'ADMIN' : 'CƠ SỞ SẢN XUẤT';
+            } else {
+                guestBox.classList.remove('hidden');
+                userBox.classList.add('hidden');
+            }
+        }
+
+        function openAddProductModal() {
+            document.getElementById('modal-add-product').classList.remove('hidden');
+        }
+
+        function closeAddProductModal() {
+            document.getElementById('modal-add-product').classList.add('hidden');
+        }
+
+        function handleAddProductSubmit(e) {
+            e.preventDefault();
+            const newItem = {
+                id: Date.now(),
+                title: document.getElementById('add-title').value.trim(),
+                province: document.getElementById('add-province').value,
+                rank: document.getElementById('add-rank').value,
+                producer: document.getElementById('add-producer').value.trim(),
+                location: document.getElementById('add-location').value.trim(),
+                img: document.getElementById('add-image').value.trim() || 'https://images.unsplash.com/photo-1542838132-92c53300491e?w=600&auto=format&fit=crop',
+                desc: document.getElementById('add-desc').value.trim() || 'Sản phẩm OCOP chất lượng cao được đăng ký bởi cơ sở địa phương.',
+                status: 'PENDING'
+            };
+
+            ocopDatabase.unshift(newItem);
+            saveDatabase();
+            closeAddProductModal();
+            renderProducerTable();
+            updateAdminStats();
+            showToast('Đã gửi hồ sơ thành công! Bài đăng đang chờ Hội đồng Admin duyệt.');
+        }
+
+        function openDetailModal(id) {
+            const item = ocopDatabase.find(i => i.id === id);
+            if (!item) return;
+
+            const mainImg = Array.isArray(item.img) ? item.img[0] : item.img;
+            const imgList = Array.isArray(item.img) ? item.img : [item.img];
+
+            document.getElementById('detail-breadcrumb-name').innerText = item.title;
+            document.getElementById('detail-title').innerText = item.title;
+
+            const detailImg = document.getElementById('detail-img');
+            detailImg.src = mainImg;
+            detailImg.onerror = function() { this.src = 'https://placehold.co/600x400/10b981/ffffff?text=OCOP+VN'; };
+            detailImg.onclick = function() { openZoomModal(imgList, 0); };
+
+            const starBadgeText = document.getElementById('detail-stars-badge');
+            const starIconsContainer = document.getElementById('detail-stars-icons');
+            const starCount = item.rank === '5 sao' ? 5 : (item.rank === '4 sao' ? 4 : 3);
+            
+            starBadgeText.innerText = `OCOP ${starCount} Sao`;
+            starIconsContainer.innerHTML = Array(starCount).fill('<i class="fa-solid fa-star"></i>').join('');
+
+            // Cập nhật thẻ chứng nhận OCOP mới bên dưới ảnh
+            const certBadgeStars = document.getElementById('detail-cert-badge-stars');
+            if (certBadgeStars) certBadgeStars.innerText = `${starCount} Sao`;
+            
+            const certDesc = document.getElementById('detail-cert-desc');
+            if (certDesc) certDesc.innerText = `Đã được thẩm định chất lượng & cấp chứng nhận OCOP ${starCount} sao tỉnh ${item.province}.`;
+
+            document.getElementById('detail-location').innerText = item.location || `Tỉnh ${item.province}`;
+            document.getElementById('detail-producer').innerText = item.producer;
+            document.getElementById('detail-province').innerText = `Tỉnh ${item.province}`;
+
+            document.getElementById('detail-price').innerText = item.price || 'Liên hệ';
+            document.getElementById('detail-spec').innerText = item.spec || 'Quy cách đóng gói tiêu chuẩn';
+            document.getElementById('detail-unit').innerText = item.spec ? item.spec.toUpperCase() : 'ĐẶC SẢN NÔNG NGHIỆP';
+
+            document.getElementById('detail-desc').innerText = item.desc;
+
+            const galleryBox = document.getElementById('detail-gallery');
+            if (imgList.length > 1) {
+                galleryBox.innerHTML = imgList.map((imgUrl, idx) => `
+                    <img src="${imgUrl}" 
+                         onclick="document.getElementById('detail-img').src='${imgUrl}'; document.getElementById('detail-img').onclick = function() { openZoomModal(${JSON.stringify(imgList).replace(/"/g, '&quot;')}, ${idx}); };" 
+                         class="w-14 h-12 object-cover rounded-lg cursor-pointer border border-slate-200 hover:border-emerald-500 transition shadow-sm"
+                         onerror="this.src='https://placehold.co/100x100?text=OCOP'">
+                `).join('');
+                galleryBox.classList.remove('hidden');
+            } else {
+                galleryBox.classList.add('hidden');
+            }
+            
+            document.getElementById('modal-product-detail').classList.remove('hidden');
+        }
+
+        function closeDetailModal() {
+            document.getElementById('modal-product-detail').classList.add('hidden');
+        }
+
+        function openZoomModal(imgList, startIndex = 0) {
+            const zoomModal = document.getElementById('modal-zoom-image');
+            const zoomImg = document.getElementById('zoomed-image-src');
+            
+            if (typeof imgList === 'string') {
+                currentZoomImages = [imgList];
+                currentZoomIndex = 0;
+            } else if (Array.isArray(imgList)) {
+                currentZoomImages = imgList;
+                currentZoomIndex = startIndex;
+            }
+
+            if (zoomModal && zoomImg) {
+                updateZoomImageDisplay();
+                zoomModal.classList.remove('hidden');
+                setTimeout(() => {
+                    zoomImg.classList.remove('scale-95');
+                    zoomImg.classList.add('scale-100');
+                }, 10);
+            }
+        }
+
+        function changeZoomImage(direction) {
+            if (currentZoomImages.length <= 1) return;
+            currentZoomIndex = (currentZoomIndex + direction + currentZoomImages.length) % currentZoomImages.length;
+            updateZoomImageDisplay();
+        }
+
+        function updateZoomImageDisplay() {
+            const zoomImg = document.getElementById('zoomed-image-src');
+            const btnPrev = document.getElementById('zoom-btn-prev');
+            const btnNext = document.getElementById('zoom-btn-next');
+
+            if (zoomImg && currentZoomImages.length > 0) {
+                zoomImg.src = currentZoomImages[currentZoomIndex];
+            }
+
+            if (currentZoomImages.length <= 1) {
+                if (btnPrev) btnPrev.classList.add('hidden');
+                if (btnNext) btnNext.classList.add('hidden');
+            } else {
+                if (btnPrev) btnPrev.classList.remove('hidden');
+                if (btnNext) btnNext.classList.remove('hidden');
+            }
+        }
+
+        function closeZoomModal() {
+            const zoomModal = document.getElementById('modal-zoom-image');
+            const zoomImg = document.getElementById('zoomed-image-src');
+            if (zoomModal && zoomImg) {
+                zoomImg.classList.remove('scale-100');
+                zoomImg.classList.add('scale-95');
+                setTimeout(() => {
+                    zoomModal.classList.add('hidden');
+                }, 150);
+            }
+        }
+
+        function showToast(msg, type = 'success') {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-msg');
+            const toastIcon = document.getElementById('toast-icon');
+
+            toastMsg.innerText = msg;
+            if (type === 'error') {
+                toastIcon.className = "fa-solid fa-circle-exclamation text-rose-400 text-base";
+            } else if (type === 'info') {
+                toastIcon.className = "fa-solid fa-circle-info text-amber-400 text-base";
+            } else {
+                toastIcon.className = "fa-solid fa-circle-check text-emerald-400 text-base";
+            }
+
+            toast.classList.remove('hidden', 'translate-y-10', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-10', 'opacity-0');
+                setTimeout(() => toast.classList.add('hidden'), 300);
+            }, 3500);
+        }
+    </script>
+</body>
+</html>
