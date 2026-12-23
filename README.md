@@ -1,6 +1,8 @@
 # hoangmy
 Thông tin:
 SVTH: Trần Hoàng Mỹ
+email.hoangmytv21@gmail.com
+sdt: 0336140227
 MSSV: 110124127
 Mã lớp: DA24TT4
 Khoa:** Kỹ thuật và Công nghệ – Đại học Trà Vinh
