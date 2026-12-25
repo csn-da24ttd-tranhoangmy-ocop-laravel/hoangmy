@@ -11,8 +11,9 @@ $pdo = new PDO(
     '',
     [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC]
 );
-
+  /* lấy chữ upload từ địa chỉ gửi lên hàng dưới */  
 $action = $_GET['action'] ?? '';
+  /* hàng trên để nhận lệnh*/
 function out($a){ echo json_encode($a, JSON_UNESCAPED_UNICODE); exit; }
 
 function saveImages($field){
@@ -33,6 +34,7 @@ function saveImages($field){
         $mime = $finfo->file($tmp);
         if (!isset($allowed[$mime])) out(['status'=>'error','message'=>'Chỉ chấp nhận ảnh JPG, PNG, WEBP']);
         $name = bin2hex(random_bytes(8)) . '.' . $allowed[$mime];
+          /* lưu ảnh vào upload */
         if (move_uploaded_file($tmp, $dir . $name)) $paths[] = 'uploads/' . $name;
     }
     return $paths;
@@ -41,7 +43,9 @@ function saveImages($field){
 $body = json_decode(file_get_contents('php://input'), true) ?: [];
 
 switch ($action) {
+      /* khớp vs lệnh sẽ chạy phần xly ảnh */
     case 'upload':
+          /* là hàm lưu ảnh */
         $files = saveImages('images');
         if (!$files) out(['status'=>'error','message'=>'Không có ảnh hợp lệ']);
         out(['status'=>'success','files'=>$files]);
@@ -52,6 +56,7 @@ switch ($action) {
         if (!$id || $reason === '') out(['status'=>'error','message'=>'Thiếu lý do từ chối']);
         $st = $pdo->prepare("UPDATE products SET status='REJECTED', reject_reason=? WHERE id=?");
         $st->execute([$reason, $id]);
+          /* trả đường dẫn về */
         out(['status'=>'success']);
 
         case 'info':
@@ -65,7 +70,8 @@ switch ($action) {
             $delRejected[$r['product_id']] = $r['reject_reason'] ?: 'Quản trị viên chưa ghi rõ lý do.';
         }
         out(['status'=>'success','reasons'=>$reasons,'pending_delete'=>$pending,'delete_rejected'=>$delRejected]);
-
+ /* nhận lệnh xóa và lưu yêu cầu vào bảng */
+  /* form yêu cầu xóa */
     case 'delete_request_add':
         $pid   = $_POST['product_id'] ?? '';
         $name  = trim($_POST['requester_name'] ?? '');
@@ -74,16 +80,20 @@ switch ($action) {
         $proof = trim($_POST['proof_info'] ?? '');
         $reason= trim($_POST['reason'] ?? '');
         if (!$pid || !$name || !$phone || !$proof || !$reason) out(['status'=>'error','message'=>'Vui lòng điền đủ thông tin bắt buộc']);
+                                           /* tra id sản phẩm ròi xóa */
         $dup = $pdo->prepare("SELECT COUNT(*) FROM delete_requests WHERE product_id=? AND status='PENDING'");
-        $dup->execute([$pid]);
-        if ($dup->fetchColumn() > 0) out(['status'=>'error','message'=>'Sản phẩm này đã có yêu cầu xóa đang chờ xử lý']);
-        $img = saveImages('proof_image');
+        $dup->execute([$pid]); /* điền số id của yêu cầu xóa, k phải id sp */
+        if ($dup->fetchColumn() > 0) out(['status'=>'error','message'=>'Sản phẩm này đã có yêu cầu xóa đang chờ xử lý']); /* lấy ra giá trị tìm được*/
+               $imgs = saveImages('proof_image');
+        if (count($imgs) > 5) out(['status'=>'error','message'=>'Tối đa 5 ảnh minh chứng']);
+        $imgStr = $imgs ? implode(',', $imgs) : null;
+        /* ghi thêm dòng vào delete_requests khi có yêu cầu xóa */
         $st = $pdo->prepare("INSERT INTO delete_requests (product_id, requester_name, requester_phone, requester_email, proof_info, reason, proof_image) VALUES (?,?,?,?,?,?,?)");
-        $st->execute([$pid, $name, $phone, $email, $proof, $reason, $img[0] ?? null]);
+        $st->execute([$pid, $name, $phone, $email, $proof, $reason, $imgStr]);
         out(['status'=>'success']);
-
     case 'delete_request_list':
         $rows = $pdo->query("SELECT d.*, p.title AS product_title, p.producer AS product_producer
+                           /* sau khi nhận lệnh và lưu vào bảng */
                              FROM delete_requests d LEFT JOIN products p ON p.id = d.product_id
                              WHERE d.status='PENDING' ORDER BY d.created_at DESC")->fetchAll(PDO::FETCH_ASSOC);
         out(['status'=>'success','data'=>$rows]);
@@ -101,6 +111,7 @@ switch ($action) {
         $pdo->prepare("UPDATE delete_requests SET status=?, reject_reason=? WHERE id=?")
             ->execute([$decision, $decision === 'REJECTED' ? $reason : null, $id]);
         if ($decision === 'APPROVED' && $pid) {
+                                                                   /* xóa cái id đó */
             $pdo->prepare("DELETE FROM products WHERE id=?")->execute([$pid]);
         }
         $pdo->commit();

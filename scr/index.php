@@ -294,8 +294,8 @@
                         <p class="mt-3 text-sm text-slate-600 leading-relaxed">Sản phẩm được đánh giá, phân hạng từ <strong class="text-emerald-700">3 đến 5 sao</strong> theo tiêu chí về chất lượng, câu chuyện sản phẩm và năng lực của chủ thể sản xuất.</p>
                         <ul class="mt-6 space-y-3 text-sm">
                             <li class="flex items-start space-x-3"><span class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-[10px] mt-0.5"><i class="fa-solid fa-check"></i></span><span class="text-slate-700">Quảng bá đặc sản, làng nghề ba tỉnh Vĩnh Long – Trà Vinh – Bến Tre</span></li>
-                            <li class="flex items-start space-x-3"><span class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-[10px] mt-0.5"><i class="fa-solid fa-check"></i></span><span class="text-slate-700">Kết nối trực tiếp người tiêu dùng với chủ thể sản xuất</span></li>
-                            <li class="flex items-start space-x-3"><span class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-[10px] mt-0.5"><i class="fa-solid fa-check"></i></span><span class="text-slate-700">Minh bạch nguồn gốc, thẩm định bởi Hội đồng cấp tỉnh</span></li>
+                            <li class="flex items-start space-x-3"><span class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-[10px] mt-0.5"><i class="fa-solid fa-check"></i></span><span class="text-slate-700">Kết nối trực tiếp người tiêu dùng với cơ sở sản xuất</span></li>
+                            <li class="flex items-start space-x-3"><span class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-[10px] mt-0.5"><i class="fa-solid fa-check"></i></span><span class="text-slate-700">Minh bạch nguồn gốc</span></li>
                         </ul>
                         <button onclick="switchTab('public')" class="inline-flex items-center space-x-2 mt-8 px-7 py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-md shadow-emerald-600/20 transition">
                             <span>Xem danh sách sản phẩm</span><i class="fa-solid fa-arrow-right"></i>
@@ -324,7 +324,7 @@
                 <div class="absolute inset-0 opacity-10" style="background-image:radial-gradient(#fbbf24 1px,transparent 1px);background-size:26px 26px"></div>
                 <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
                     <div class="text-center mb-10 h-reveal">
-                        <p class="text-[11px] font-extrabold uppercase tracking-widest text-sun-400 mb-2">Vùng đất – Đặc sản</p>
+                        <p class="text-[11px] font-extrabold uppercase tracking-widest text-sun-400 mb-2"></p>
                         <h2 class="h-title center text-3xl sm:text-4xl font-black text-white">Ba Tỉnh – Một Thương Hiệu</h2>
                     </div>
                     <div class="grid md:grid-cols-3 gap-6">
@@ -349,7 +349,7 @@
                             </div>
                         </button>
                         <button onclick="homeGoProvince('Bến Tre')" class="h-reveal group relative h-72 rounded-3xl overflow-hidden shadow-xl card-hover text-left">
-                            <img src="https://images.unsplash.com/photo-1582058091505-f87a2e55a40f?w=700&auto=format&fit=crop" class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                            <img src="keo1.jpg" class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition duration-700">
                             <div class="absolute inset-0 bg-gradient-to-t from-emerald-950/95 via-emerald-950/40 to-transparent"></div>
                             <div class="absolute bottom-0 p-6 text-white">
                                 <span class="text-[10px] font-black uppercase tracking-widest text-sun-400"><i class="fa-solid fa-location-dot mr-1"></i>Tỉnh</span>
@@ -397,37 +397,54 @@
                     <button onclick="handleProtectedNavigation('producer')" class="px-7 py-3.5 rounded-2xl bg-emerald-800 hover:bg-emerald-900 text-white font-bold text-xs shadow-lg whitespace-nowrap transition active:scale-95"><i class="fa-solid fa-cloud-arrow-up mr-2"></i>Đăng ký hồ sơ</button>
                 </div>
             </div>
-<!-- HƯỚNG DẪN CẤP TÀI KHOẢN NHÀ SẢN XUẤT -->
+<!-- HƯỚNG DẪN CẤP TÀI KHOẢN & CẤP LẠI MẬT KHẨU NHÀ SẢN XUẤT -->
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12">
     <div class="h-reveal bg-white rounded-3xl border border-emerald-100 shadow-sm p-6 sm:p-8">
         <div class="flex items-start space-x-4">
             <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-500 flex items-center justify-center text-xl flex-shrink-0"><i class="fa-solid fa-envelope-circle-check"></i></div>
             <div class="flex-1">
                 <p class="text-[11px] font-extrabold uppercase tracking-widest text-emerald-600 mb-1">Dành cho nhà sản xuất</p>
-                <h3 class="text-xl sm:text-2xl font-black text-slate-900">Hướng dẫn đăng ký tài khoản Nhà Sản Xuất</h3>
-                <p class="text-sm text-slate-600 mt-2 leading-relaxed">Tài khoản Nhà Sản Xuất <strong>không đăng ký tự động</strong>. Để được cấp tài khoản, cơ sở vui lòng gửi email kèm giấy tờ chứng minh là cơ sở sản xuất có chứng nhận OCOP tới:
-                    <a href="mailto:hotro.ocopmientay@gmail.com?subject=Dang%20ky%20tai%20khoan%20nha%20san%20xuat%20OCOP" class="font-bold text-emerald-700 underline">hotro.ocopmientay@gmail.com</a></p>
-                <div class="grid sm:grid-cols-2 gap-4 mt-5 text-xs">
-                    <div class="bg-emerald-50/60 border border-emerald-100 rounded-2xl p-4">
-                        <p class="font-extrabold text-slate-900 mb-2">Giấy tờ cần cung cấp</p>
-                        <ul class="space-y-1.5 text-slate-700 list-disc pl-4">
-                            <li>Giấy chứng nhận sản phẩm OCOP (bản chụp/scan rõ nét)</li>
-                            <li>Giấy đăng ký kinh doanh / giấy chứng nhận HTX / hộ kinh doanh</li>
-                            <li>CCCD của người đại diện (che số nếu cần)</li>
-                            <li>Hình ảnh sản phẩm và cơ sở sản xuất thực tế</li>
-                        </ul>
+                <h3 class="text-xl sm:text-2xl font-black text-slate-900">Hướng dẫn đăng ký tài khoản và cấp lại mật khẩu</h3>
+
+                <div class="grid lg:grid-cols-2 gap-6 mt-5">
+
+                    <!-- CỘT 1: ĐĂNG KÝ TÀI KHOẢN -->
+                    <div>
+                        <p class="text-sm font-extrabold text-emerald-700 mb-2"><i class="fa-solid fa-user-plus mr-1.5"></i>1. Đăng ký tài khoản mới</p>
+                        <p class="text-sm text-slate-600 leading-relaxed">Tài khoản Nhà Sản Xuất <strong>không đăng ký tự động</strong>. Để được cấp tài khoản, cơ sở vui lòng gửi email và cung cấp một số thông tin cần thiết:
+                            <a href="mailto:hotro.ocopmientay@gmail.com?subject=Dang%20ky%20tai%20khoan%20nha%20san%20xuat%20OCOP" class="font-bold text-emerald-700 underline">OCOP@gmail.com</a></p>
+
+                        <div class="bg-amber-50/70 border border-amber-100 rounded-2xl p-4 mt-3">
+                            <p class="font-extrabold text-slate-900 mb-2 text-sm">Nội dung email cần có</p>
+                            <ul class="space-y-1.5 text-sm text-slate-700 list-disc pl-4">
+                                <li>Tên cơ sở sản xuất, tỉnh thành</li>
+                                <li>Họ tên, số điện thoại, Email người đại diện</li>
+                                <li>Tên tài khoản mong muốn</li>
+                            </ul>
+                        </div>
+                        <p class="text-[11px] text-slate-500 mt-3"><i class="fa-regular fa-clock mr-1"></i>Quản trị viên sẽ xác minh và phản hồi trong 2–3 ngày làm việc. Tài khoản sẽ được gửi lại qua email.</p>
                     </div>
-                    <div class="bg-amber-50/70 border border-amber-100 rounded-2xl p-4">
-                        <p class="font-extrabold text-slate-900 mb-2">Nội dung email cần ghi</p>
-                        <ul class="space-y-1.5 text-slate-700 list-disc pl-4">
-                            <li>Tên cơ sở / chủ thể sản xuất, tỉnh thành</li>
-                            <li>Tên sản phẩm OCOP và hạng sao đã được công nhận</li>
-                            <li>Họ tên, số điện thoại người đại diện</li>
-                            <li>Tên tài khoản mong muốn</li>
-                        </ul>
+
+                    <!-- CỘT 2: CẤP LẠI MẬT KHẨU -->
+                    <div>
+                        <p class="text-sm font-extrabold text-rose-700 mb-2"><i class="fa-solid fa-key mr-1.5"></i>2. Quên mật khẩu? Xin cấp lại</p>
+                        <p class="text-sm text-slate-600 leading-relaxed">Nếu đã có tài khoản nhưng quên mật khẩu, vui lòng gửi email về địa chỉ
+                            <a href="mailto:OCOP@gmail.com?subject=Xin%20cap%20lai%20mat%20khau%20tai%20khoan%20nha%20san%20xuat%20OCOP" class="font-bold text-emerald-700 underline">OCOP@gmail.com</a>
+                            với tiêu đề <strong>"Xin cấp lại mật khẩu"</strong> để Quản trị viên xác minh:</p>
+
+                        <div class="bg-rose-50/70 border border-rose-100 rounded-2xl p-4 mt-3">
+                            <p class="font-extrabold text-slate-900 mb-2 text-sm">Nội dung email cần có</p>
+                            <ul class="space-y-1.5 text-sm text-slate-700 list-disc pl-4">
+                                <li>Tên tài khoản đã đăng ký</li>
+                                <li>Tên cơ sở sản xuất, tỉnh thành</li>
+                                <li>Họ tên, số điện thoại người đại diện (đúng với thông tin lúc đăng ký)</li>
+                                <li>Ảnh giấy chứng nhận OCOP hoặc giấy phép kinh doanh để đối chiếu chính chủ</li>
+                            </ul>
+                        </div>
+                        <p class="text-[11px] text-slate-500 mt-3"><i class="fa-regular fa-clock mr-1"></i>Quản trị viên sẽ xác minh và phản hồi trong 2–3 ngày làm việc. Mật khẩu mới sẽ được gửi qua email đã đăng ký.</p>
                     </div>
+
                 </div>
-                <p class="text-[11px] text-slate-500 mt-4"><i class="fa-regular fa-clock mr-1"></i>Quản trị viên sẽ xác minh và phản hồi trong 2–3 ngày làm việc. Tài khoản sẽ được gửi lại qua email.</p>
             </div>
         </div>
     </div>
@@ -440,10 +457,13 @@
                 </div>
                 <div class="grid lg:grid-cols-12 gap-6">
                     <div class="lg:col-span-7 h-reveal">
+                        <!-- link VIDEO -->    
                         <a href="https://youtu.be/teHDUBraADA" target="_blank" class="group relative block h-[340px] sm:h-[420px] rounded-3xl overflow-hidden shadow-xl card-hover">
-                            <img src="mmm.png" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-700">
+                         <!-- ảnh ở ngoài VIDEO -->   
+                        <img src="mmm.png" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-700">
                             <div class="absolute inset-0 bg-gradient-to-t from-emerald-950/95 via-emerald-950/30 to-transparent"></div>
                             <div class="absolute inset-0 flex items-center justify-center">
+                                <!-- hình cắt nút play tam giác cuối dòng dưới --> 
                                 <div class="w-20 h-20 rounded-full bg-sun-500/95 text-slate-900 flex items-center justify-center text-3xl shadow-2xl group-hover:scale-110 transition"><i class="fa-solid fa-play ml-1"></i></div>
                             </div>
                             <div class="absolute bottom-0 p-6 sm:p-8 text-white">
@@ -611,13 +631,14 @@
                 <div>
                     <div class="flex items-center space-x-3 mb-1">
                         <span class="px-3 py-1 bg-emerald-100 text-emerald-800 rounded-full text-xs font-black uppercase">Nhà Sản Xuất</span>
-                        <h2 class="text-2xl font-black text-slate-900">Quản Lý & Gửi Bài Đăng OCOP</h2>
+                        <h2 class="text-2xl font-black text-slate-900">Quản Lý & Thêm sản phẩm OCOP mới</h2>
                     </div>
-                    <p class="text-xs text-slate-500">Nơi cơ sở gửi hồ sơ công nhận sản phẩm mới tới quản trị viên thẩm định cấp tỉnh.</p>
+                    <p class="text-xs text-slate-500"></p>
                 </div>
+                   <!-- nút thêm sp ocop mới -->
                 <button onclick="openAddProductModal()" class="px-5 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-md shadow-emerald-600/20 transition flex items-center space-x-2">
                     <i class="fa-solid fa-plus-circle"></i>
-                    <span>Tải Sản Phẩm Mới</span>
+                    <span>Thêm sản phẩm OCOP mới</span>
                 </button>
             </div>
 
@@ -650,7 +671,7 @@
             <div class="mb-8">
                 <div class="flex items-center space-x-3 mb-1">
                     <span class="px-3 py-1 bg-amber-100 text-amber-900 rounded-full text-xs font-black uppercase">Quản Trị Viên</span>
-                    <h2 class="text-2xl font-black text-slate-900">Hội Đồng Thẩm Định & Phê Duyệt</h2>
+                    <h2 class="text-2xl font-black text-slate-900">Quản trị viên Thẩm Định & Phê Duyệt</h2>
                 </div>
                 <p class="text-xs text-slate-500">Xem xét và phê duyệt hoặc từ chối sản phẩm OCOP đăng ký từ cơ sở sản xuất.</p>
             </div>
@@ -696,7 +717,7 @@
 
             <div class="bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden mb-8">
                 <div class="p-5 border-b border-slate-100 bg-slate-50/50 flex items-center justify-between">
-                    <h3 class="font-bold text-slate-800 text-sm">Hồ Sơ Cần Duyệt</h3>
+                    <h3 class="font-bold text-slate-800 text-sm">Hồ Sơ Sản Phẩm OCOP Mới Cần Duyệt</h3>
                     <span class="text-xs text-amber-700 bg-amber-50 font-bold px-3 py-1 rounded-full">Yêu cầu xử lý</span>
                 </div>
                 <div class="overflow-x-auto">
@@ -717,7 +738,7 @@
             </div>
 <div class="bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden mb-8">
     <div class="p-5 border-b border-slate-100 bg-slate-50/50 flex items-center justify-between">
-        <h3 class="font-bold text-slate-800 text-sm">Yêu Cầu Xóa Bài Đăng</h3>
+        <h3 class="font-bold text-slate-800 text-sm">Yêu Cầu Xóa Sản Phẩm OCOP</h3>
         <span class="text-xs text-rose-700 bg-rose-50 font-bold px-3 py-1 rounded-full">Cần xác minh</span>
     </div>
     <div class="overflow-x-auto">
@@ -745,94 +766,99 @@
     </main>
 
     <!-- FOOTER -->
-    <!-- FOOTER -->
-    <footer class="bg-[#041d15] text-slate-300 border-t border-emerald-900/60 mt-auto pb-16 lg:pb-0">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-8">
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10 pb-10 border-b border-emerald-900/60">
-                
-                <!-- Cột 1: Giới thiệu thương hiệu OCOP -->
+       <!-- FOOTER -->
+    <footer class="relative overflow-hidden shrink-0 bg-[#ecfad1] text-emerald-950 border-t border-emerald-200 mt-auto pb-16 lg:pb-0">
+        <!-- Ảnh nền -->
+        <img src="footer.jpg" alt="" class="absolute inset-0 w-full h-full object-cover object-right" onerror="this.style.display='none'">
+        <!-- Lớp phủ sáng: đặc bên trái (cho chữ), mờ dần bên phải (lộ ảnh) -->
+        <div class="absolute inset-0 bg-gradient-to-r from-[#ecfad1] via-[#ecfad1]/90 to-[#ecfad1]/10"></div>
+        <!-- Vạch màu đầu footer -->
+        <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-emerald-500 via-amber-400 to-red-400"></div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10 pb-10 border-b-2 border-emerald-400/70">
+
+                <!-- Cột 1: Giới thiệu -->
                 <div class="lg:col-span-5 space-y-4">
                     <div class="flex items-center space-x-3.5">
-                        <div class="w-12 h-12 rounded-full overflow-hidden shadow-lg shadow-emerald-950 border-2 border-emerald-500/40 flex items-center justify-center bg-white flex-shrink-0">
-                            <img src="logo ocop.jpg" 
-                                 alt="OCOP Logo" 
-                                 class="w-full h-full object-cover"
-                                 onerror="this.onerror=null; this.src='logo.png'; if(!this.src.endsWith('.jpeg')) this.src='logo ocop.jpg';">
+                        <div class="w-12 h-12 rounded-full overflow-hidden shadow-md border-2 border-white flex items-center justify-center bg-white flex-shrink-0">
+                            <img src="logo ocop.jpg" alt="OCOP Logo" class="w-full h-full object-cover"
+                                 onerror="this.onerror=null; this.src='logo.png';">
                         </div>
                         <div>
                             <div class="flex items-center space-x-2">
-                                <span class="font-black text-lg tracking-tight text-white">OCOP MIỀN TÂY</span>
-                                <span class="px-2 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">ĐBSCL</span>
+                                <span class="font-black text-xl tracking-tight text-emerald-950">OCOP MIỀN TÂY</span>
+                                <span class="px-2 py-0.5 rounded-full bg-amber-400 text-amber-950 text-[10px] font-black">ĐBSCL</span>
                             </div>
-                            <p class="text-[11px] font-semibold text-emerald-400 uppercase tracking-wider">Vĩnh Long • Trà Vinh • Bến Tre</p>
+                            <p class="text-xs font-extrabold text-emerald-800 uppercase tracking-wider">Vĩnh Long • Trà Vinh • Bến Tre</p>
                         </div>
                     </div>
-                    <p class="text-xs text-slate-400 leading-relaxed">
+                    <p class="text-sm text-emerald-950 font-semibold leading-relaxed">
                         Cổng thông tin giới thiệu, kết nối giao thương và quảng bá các sản phẩm đặc sản nông nghiệp, làng nghề truyền thống đạt chuẩn OCOP từ 3 đến 5 sao khu vực Đồng bằng sông Cửu Long.
                     </p>
                     <div class="pt-1">
-                        <span class="inline-flex items-center px-3.5 py-1.5 rounded-full bg-emerald-950/90 border border-emerald-800/80 text-[11px] font-semibold text-emerald-300">
-                            <i class="fa-solid fa-certificate text-amber-400 mr-1.5"></i>Chương trình mỗi xã một sản phẩm
+                        <span class="inline-flex items-center px-3.5 py-1.5 rounded-full bg-white/90 border border-emerald-400 text-xs font-bold text-emerald-900">
+                            <i class="fa-solid fa-certificate text-amber-500 mr-1.5"></i>Chương trình mỗi xã một sản phẩm
                         </span>
                     </div>
                 </div>
 
-                <!-- Cột 2: Danh mục & Liên kết nhanh -->
+                <!-- Cột 2: Khám phá nhanh -->
                 <div class="lg:col-span-3 space-y-3.5">
-                    <h4 class="text-xs font-extrabold uppercase tracking-wider text-white">Khám Phá Nhanh</h4>
-                    <ul class="space-y-2.5 text-xs text-slate-400">
+                    <h4 class="text-sm font-black uppercase tracking-wider text-emerald-950">Khám Phá Nhanh</h4>
+                    <ul class="space-y-2.5 text-sm text-emerald-950 font-bold">
                         <li>
-                            <button onclick="switchTab('public'); setProvinceFilter('ALL'); window.scrollTo({top: 0, behavior: 'smooth'});" class="hover:text-emerald-400 transition flex items-center">
-                                <i class="fa-solid fa-chevron-right text-[9px] text-emerald-600 mr-2"></i>Tất cả sản phẩm OCOP
+                            <button onclick="switchTab('public'); setProvinceFilter('ALL'); window.scrollTo({top: 0, behavior: 'smooth'});" class="hover:text-emerald-600 transition flex items-center">
+                                <i class="fa-solid fa-chevron-right text-[10px] text-emerald-700 mr-2"></i>Tất cả sản phẩm OCOP
                             </button>
                         </li>
                         <li>
-                            <button onclick="switchTab('public'); setProvinceFilter('Vĩnh Long'); window.scrollTo({top: 400, behavior: 'smooth'});" class="hover:text-emerald-400 transition flex items-center">
-                                <i class="fa-solid fa-chevron-right text-[9px] text-emerald-600 mr-2"></i>Đặc sản tỉnh Vĩnh Long
+                            <button onclick="switchTab('public'); setProvinceFilter('Vĩnh Long'); window.scrollTo({top: 400, behavior: 'smooth'});" class="hover:text-emerald-600 transition flex items-center">
+                                <i class="fa-solid fa-chevron-right text-[10px] text-emerald-700 mr-2"></i>Đặc sản tỉnh Vĩnh Long
                             </button>
                         </li>
                         <li>
-                            <button onclick="switchTab('public'); setProvinceFilter('Trà Vinh'); window.scrollTo({top: 400, behavior: 'smooth'});" class="hover:text-emerald-400 transition flex items-center">
-                                <i class="fa-solid fa-chevron-right text-[9px] text-emerald-600 mr-2"></i>Đặc sản tỉnh Trà Vinh
+                            <button onclick="switchTab('public'); setProvinceFilter('Trà Vinh'); window.scrollTo({top: 400, behavior: 'smooth'});" class="hover:text-emerald-600 transition flex items-center">
+                                <i class="fa-solid fa-chevron-right text-[10px] text-emerald-700 mr-2"></i>Đặc sản tỉnh Trà Vinh
                             </button>
                         </li>
                         <li>
-                            <button onclick="switchTab('public'); setProvinceFilter('Bến Tre'); window.scrollTo({top: 400, behavior: 'smooth'});" class="hover:text-emerald-400 transition flex items-center">
-                                <i class="fa-solid fa-chevron-right text-[9px] text-emerald-600 mr-2"></i>Đặc sản tỉnh Bến Tre
+                            <button onclick="switchTab('public'); setProvinceFilter('Bến Tre'); window.scrollTo({top: 400, behavior: 'smooth'});" class="hover:text-emerald-600 transition flex items-center">
+                                <i class="fa-solid fa-chevron-right text-[10px] text-emerald-700 mr-2"></i>Đặc sản tỉnh Bến Tre
                             </button>
                         </li>
                         <li>
-                            <button onclick="handleProtectedNavigation('producer')" class="hover:text-amber-400 transition flex items-center">
-                                <i class="fa-solid fa-chevron-right text-[9px] text-amber-500 mr-2"></i>Đăng ký hồ sơ OCOP
+                            <button onclick="handleProtectedNavigation('producer')" class="hover:text-amber-600 transition flex items-center">
+                                <i class="fa-solid fa-chevron-right text-[10px] text-amber-600 mr-2"></i>Đăng ký hồ sơ OCOP
                             </button>
                         </li>
                     </ul>
                 </div>
 
-                <!-- Cột 3: Thông tin liên hệ & Hỗ trợ -->
+                <!-- Cột 3: Liên hệ -->
                 <div class="lg:col-span-4 space-y-3.5">
-                    <h4 class="text-xs font-extrabold uppercase tracking-wider text-white">Thông Tin Liên Hệ & Hỗ Trợ</h4>
-                    <ul class="space-y-3 text-xs text-slate-400">
+                    <h4 class="text-sm font-black uppercase tracking-wider text-emerald-950">Thông Tin Liên Hệ & Hỗ Trợ</h4>
+                    <ul class="space-y-3 text-sm text-emerald-950 font-bold">
                         <li class="flex items-start space-x-3">
-                            <div class="w-7 h-7 rounded-lg bg-emerald-900/70 border border-emerald-800 flex items-center justify-center text-emerald-400 flex-shrink-0 mt-0.5">
+                            <div class="w-8 h-8 rounded-lg bg-white border border-emerald-400 shadow-sm flex items-center justify-center text-emerald-700 flex-shrink-0 mt-0.5">
                                 <i class="fa-solid fa-location-dot text-xs"></i>
                             </div>
                             <span>Khu vực liên kết vùng: Tỉnh Trà Vinh, Tỉnh Vĩnh Long & Tỉnh Bến Tre</span>
                         </li>
                         <li class="flex items-center space-x-3">
-                            <div class="w-7 h-7 rounded-lg bg-emerald-900/70 border border-emerald-800 flex items-center justify-center text-emerald-400 flex-shrink-0">
+                            <div class="w-8 h-8 rounded-lg bg-white border border-emerald-400 shadow-sm flex items-center justify-center text-emerald-700 flex-shrink-0">
                                 <i class="fa-solid fa-phone text-xs"></i>
                             </div>
-                            <a href="tel:0974288781" class="hover:text-white transition font-semibold text-slate-300">Hotline / Zalo: 0974.288.781</a>
+                            <a href="tel:0974288781" class="hover:text-emerald-600 transition font-black">Hotline / Zalo: 0974.288.781</a>
                         </li>
                         <li class="flex items-center space-x-3">
-                            <div class="w-7 h-7 rounded-lg bg-emerald-900/70 border border-emerald-800 flex items-center justify-center text-emerald-400 flex-shrink-0">
+                            <div class="w-8 h-8 rounded-lg bg-white border border-emerald-400 shadow-sm flex items-center justify-center text-emerald-700 flex-shrink-0">
                                 <i class="fa-solid fa-envelope text-xs"></i>
                             </div>
-                            <span>hotro.ocopmientay@gmail.com</span>
+                            <span>OCOP@gmail.com</span>
                         </li>
                         <li class="flex items-center space-x-3">
-                            <div class="w-7 h-7 rounded-lg bg-emerald-900/70 border border-emerald-800 flex items-center justify-center text-amber-400 flex-shrink-0">
+                            <div class="w-8 h-8 rounded-lg bg-white border border-emerald-400 shadow-sm flex items-center justify-center text-amber-600 flex-shrink-0">
                                 <i class="fa-solid fa-clock text-xs"></i>
                             </div>
                             <span>Giờ làm việc: 07:30 – 17:00 (Thứ 2 – Thứ 7)</span>
@@ -842,12 +868,12 @@
 
             </div>
 
-            <!-- Dòng bản quyền dưới cùng -->
-            <div class="pt-6 flex flex-col sm:flex-row justify-between items-center gap-3 text-[11px] text-slate-500">
-                <p>© 2026 <strong class="text-slate-300 font-semibold">Cổng Thông Tin & Thương Mại Điện Tử OCOP Miền Tây</strong>. Bản quyền được bảo lưu.</p>
+            <!-- Dòng bản quyền -->
+            <div class="pt-6 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-emerald-950 font-bold">
+                <p>© 2026 <strong class="font-black">Cổng Thông Tin & Thương Mại Điện Tử OCOP Miền Tây</strong>. Bản quyền được bảo lưu.</p>
                 <div class="flex items-center space-x-4">
-                    <span class="text-slate-400">Đồ án Cơ sở ngành • Công nghệ Thông tin</span>
-                    <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="px-3 py-1.5 rounded-xl bg-emerald-950 hover:bg-emerald-900 text-emerald-400 border border-emerald-800/80 font-bold transition flex items-center space-x-1.5">
+                    <span>Đồ án Cơ sở ngành • Công nghệ Thông tin</span>
+                    <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="px-3 py-1.5 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white border border-emerald-800 font-bold transition flex items-center space-x-1.5">
                         <i class="fa-solid fa-arrow-up text-[10px]"></i>
                         <span>Lên đầu trang</span>
                     </button>
@@ -855,7 +881,6 @@
             </div>
         </div>
     </footer>
-
     <!-- MODALS SECTION -->
     <!-- LOGIN MODAL -->
     <div id="modal-login" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
@@ -899,7 +924,7 @@
                 </div>
 <p class="text-[11px] text-slate-500 leading-relaxed">
     <i class="fa-solid fa-circle-info text-emerald-600 mr-1"></i>Chưa có tài khoản Nhà sản xuất? Gửi email giấy tờ chứng nhận OCOP tới
-    <a href="mailto:hotro.ocopmientay@gmail.com" class="font-bold text-emerald-700 underline">hotro.ocopmientay@gmail.com</a> để được cấp tài khoản.
+    <a href="mailto:hotro.ocopmientay@gmail.com" class="font-bold text-emerald-700 underline">OCOP@gmail.com</a> để được cấp tài khoản.
 </p>
                 <button type="submit" class="w-full py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-md shadow-emerald-600/20 transition">
                     Xác Nhận Đăng Nhập
@@ -999,17 +1024,18 @@
                             Mô tả chi tiết sản phẩm...
                         </p>
                     </div>
-
-                    <div class="bg-emerald-50/60 rounded-2xl p-4 border border-emerald-100/80 text-xs space-y-1.5">
-                        <p class="text-slate-700">
-                            <strong class="font-bold text-slate-900">Chủ thể / Cơ sở:</strong> 
-                            <span id="detail-producer" class="text-emerald-800 font-semibold">HTX / Cơ sở sản xuất</span>
-                        </p>
-                        <p class="text-slate-700">
-                            <strong class="font-bold text-slate-900">Tỉnh thành:</strong> 
-                            <span id="detail-province" class="font-semibold">Vĩnh Long</span>
-                        </p>
-                    </div>
+  <!-- thông tin trong chi tiết trên phần liên hệ -->
+    <!-- 2 dòng chữ trên phần liên hệ trực tiếp của mỗi sp -->
+                                        <div class="bg-emerald-50/60 rounded-2xl p-4 border border-emerald-100/80 text-xs space-y-2.5">
+    <p class="flex items-center space-x-3">
+        <i class="fa-regular fa-building w-5 text-center text-base text-emerald-800" title="Chủ thể / Cơ sở"></i>
+        <span id="detail-producer" class="text-emerald-800 font-semibold">HTX / Cơ sở sản xuất</span>
+    </p>
+    <p class="flex items-center space-x-3">
+        <i class="fa-solid fa-location-dot w-5 text-center text-base text-emerald-800" title="Tỉnh thành"></i>
+        <span id="detail-province" class="text-emerald-800 font-semibold">Vĩnh Long</span>
+    </p>
+</div>
                     <div id="detail-reject-box" class="hidden bg-rose-50 border border-rose-200 rounded-2xl p-4 text-xs">
                         <p class="font-extrabold text-rose-800 mb-1"><i class="fa-solid fa-circle-xmark mr-1"></i>Hồ sơ bị từ chối</p>
                         <p id="detail-reject-reason" class="text-rose-900 whitespace-pre-line leading-relaxed"></p>
@@ -1019,8 +1045,8 @@
                     <div class="bg-[#ebfbf3] border border-emerald-200/80 rounded-3xl p-5 sm:p-6 shadow-sm relative overflow-hidden">
                         <div class="flex items-start justify-between mb-4">
                             <div>
-                                <h4 class="font-black text-slate-900 text-base sm:text-lg">Liên Hệ Trực Tiếp Chủ Thể Sản Xuất</h4>
-                                <p class="text-xs text-slate-600 mt-1">Kết nối trực tiếp - Tìm hiểu thông tin, tư vấn nguồn gốc và chất lượng sản phẩm từ chủ thể</p>
+                                <h4 class="font-black text-slate-900 text-base sm:text-lg">Liên Hệ Trực Tiếp </h4>
+                                <p class="text-xs text-slate-600 mt-1">Kết nối trực tiếp - Tìm hiểu thông tin, tư vấn nguồn gốc và chất lượng sản phẩm</p>
                             </div>
                             <div class="text-emerald-600 text-xl sm:text-2xl ml-2">
                                 <i class="fa-regular fa-shield-check"></i>
@@ -1029,13 +1055,14 @@
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
                             <!-- Nút Gọi điện thoại -->
-                            <a href="tel:0974288781" class="flex items-center justify-center space-x-3 bg-[#319b6a] hover:bg-[#288359] text-white py-3.5 px-4 rounded-2xl transition shadow-md group">
+                          <a id="detail-phone-link" href="tel:0974288781" class="flex items-center justify-center space-x-3 bg-[#319b6a] hover:bg-[#288359] text-white py-3.5 px-4 rounded-2xl transition shadow-md group">
                                 <div class="w-9 h-9 rounded-xl bg-white/20 flex items-center justify-center text-white text-lg">
                                     <i class="fa-solid fa-phone"></i>
                                 </div>
                                 <div class="text-left">
+                                    <p id="detail-phone-text" class="text-lg font-black tracking-tight leading-none">0974.288.781</p>
                                     <p class="text-[10px] uppercase font-bold tracking-wider opacity-90">Gọi điện thoại trực tiếp</p>
-                                    <p class="text-lg font-black tracking-tight leading-none">0974.288.781</p>
+                    
                                 </div>
                             </a>
 
@@ -1066,7 +1093,7 @@
                     <i class="fa-solid fa-xmark"></i>
                 </button>
                 <div class="flex items-center space-x-2 text-sun-400 text-xs font-extrabold uppercase tracking-wider mb-2">
-                    <i class="fa-regular fa-building"></i><span>Thông tin chủ thể OCOP</span>
+                    <i class="fa-regular fa-building"></i><span>Thông tin cơ sở sản xuất</span>
                 </div>
                 <h3 id="contact-producer" class="text-xl sm:text-2xl font-black text-white leading-snug pr-10">Tên chủ thể</h3>
                 <p class="mt-2 text-sm text-emerald-100 flex items-center space-x-2">
@@ -1096,7 +1123,7 @@
                     <div class="flex items-start space-x-3">
                         <i class="fa-regular fa-user text-emerald-700 text-lg mt-1"></i>
                         <div>
-                            <p class="text-xs text-slate-500">Người đại diện / Chủ hộ:</p>
+                            <p class="text-xs text-slate-500">Người đại diện:</p>
                             <p id="contact-rep" class="text-base font-black text-slate-900">Người đại diện</p>
                         </div>
                     </div>
@@ -1122,10 +1149,10 @@
             </button>
 
             <div class="mb-6">
-                <h3 class="text-xl font-black text-slate-900">Gửi Hồ Sơ Sản Phẩm OCOP Mới</h3>
+                <h3 class="text-xl font-black text-slate-900">Thông Tin Sản Phẩm OCOP Mới</h3>
                 <p class="text-xs text-slate-500 mt-1">Điền đầy đủ thông tin sản phẩm để gửi quản trị viên duyệt bài.</p>
             </div>
-
+  <!-- bấm gửi tt thêm sp mới -->
             <form onsubmit="handleAddProductSubmit(event)" class="space-y-4 text-xs">
                 <div>
                     <label class="block font-bold text-slate-700 mb-1">Tên sản phẩm OCOP *</label>
@@ -1170,17 +1197,15 @@
     <input type="file" id="add-image-files" accept="image/jpeg,image/png,image/webp" multiple onchange="previewAddImages()"
         class="w-full px-4 py-3 rounded-2xl border border-dashed border-emerald-300 bg-emerald-50/40 focus:ring-2 focus:ring-emerald-500 focus:outline-none">
     <div id="add-image-preview" class="flex flex-wrap gap-2 mt-2"></div>
-    <label class="block font-bold text-slate-700 mb-1 mt-3">Hoặc dán link ảnh (không bắt buộc)</label>
-    <input type="url" id="add-image" placeholder="https://..."
-        class="w-full px-4 py-3 rounded-2xl border border-slate-200 focus:ring-2 focus:ring-emerald-500 focus:outline-none">
-    <p class="text-[10px] text-slate-400 mt-1">Cần ít nhất 1 ảnh (tải lên hoặc link) để Hội đồng thẩm định.</p>
+        <input type="hidden" id="add-image" value="">
+    <p class="text-[10px] text-slate-400 mt-1"></p>
 </div>
 
 <div class="p-3 bg-amber-50 border border-amber-100 rounded-2xl text-[11px] text-amber-900 leading-relaxed">
     <p class="font-bold mb-1"><i class="fa-solid fa-triangle-exclamation mr-1"></i>Hồ sơ có thể bị từ chối nếu:</p>
     <ul class="list-disc pl-4 space-y-0.5">
         <li>Hình ảnh mờ, không đúng sản phẩm hoặc lấy từ nguồn khác</li>
-        <li>Thông tin chủ thể, địa chỉ không chính xác hoặc không xác minh được</li>
+        <li>Thông tin cơ sở, địa chỉ không chính xác hoặc không xác minh được</li>
         <li>Sản phẩm chưa có / không khớp chứng nhận OCOP</li>
         <li>Hạng sao đề xuất không đúng với chứng nhận</li>
         <li>Mô tả sai sự thật, trùng lặp với sản phẩm đã đăng</li>
@@ -1198,7 +1223,7 @@
                         Hủy
                     </button>
                     <button type="submit" class="px-6 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold transition shadow-md shadow-emerald-600/20">
-                        Gửi Hồ Sơ Duyệt
+                        Gửi
                     </button>
                 </div>
             </form>
@@ -1231,7 +1256,7 @@
 <div id="modal-delete-request" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-xl w-full p-6 sm:p-8 shadow-2xl relative border border-slate-100 max-h-[90vh] overflow-y-auto custom-scrollbar">
         <button onclick="closeDeleteRequestModal()" class="absolute right-5 top-5 text-slate-400 hover:text-slate-600 text-lg"><i class="fa-solid fa-xmark"></i></button>
-        <h3 class="text-xl font-black text-slate-900">Yêu Cầu Xóa Bài Đăng</h3>
+        <h3 class="text-xl font-black text-slate-900">Yêu Cầu Xóa Sản Phẩm OCOP</h3>
         <p class="text-xs text-slate-500 mt-1 mb-5">Để tránh xóa nhầm, vui lòng cung cấp thông tin chứng minh bạn là người sản xuất ra sản phẩm này.</p>
         <form onsubmit="handleDeleteRequestSubmit(event)" class="space-y-4 text-xs">
             <input type="hidden" id="del-product-id">
@@ -1255,11 +1280,13 @@
             </div>
             <div>
                 <label class="block font-bold text-slate-700 mb-1">Thông tin chứng minh là người sản xuất *</label>
-                <textarea id="del-proof" rows="3" required placeholder="Ví dụ: Số giấy chứng nhận OCOP, mã số thuế / giấy phép kinh doanh, chức vụ tại cơ sở, địa chỉ cơ sở sản xuất..." class="w-full px-4 py-3 rounded-2xl border border-slate-200 focus:ring-2 focus:ring-emerald-500 focus:outline-none"></textarea>
+                <textarea id="del-proof" rows="3" required placeholder="Ví dụ: Ảnh minh chứng lí do xóa, giấy chứng nhận OCOP hết hạn hoặc giấy tờ đối chiếu chính chủ..." class="w-full px-4 py-3 rounded-2xl border border-slate-200 focus:ring-2 focus:ring-emerald-500 focus:outline-none"></textarea>
             </div>
             <div>
-                <label class="block font-bold text-slate-700 mb-1">Ảnh giấy tờ minh chứng <span class="font-normal text-slate-400">(giấy chứng nhận OCOP / giấy phép KD, ≤ 3MB)</span></label>
-                <input type="file" id="del-proof-image" accept="image/jpeg,image/png,image/webp" class="w-full px-4 py-3 rounded-2xl border border-dashed border-emerald-300 bg-emerald-50/40">
+                <label class="block font-bold text-slate-700 mb-1">Ảnh giấy tờ minh chứng <span class="font-normal text-slate-400">(tối đa 5 ảnh, mỗi ảnh ≤ 3MB)</span></label>
+<input type="file" id="del-proof-image" accept="image/jpeg,image/png,image/webp" multiple onchange="previewDelImages()"
+    class="w-full px-4 py-3 rounded-2xl border border-dashed border-emerald-300 bg-emerald-50/40">
+<div id="del-image-preview" class="flex flex-wrap gap-2 mt-2"></div>
             </div>
             <div>
                 <label class="block font-bold text-slate-700 mb-1">Lý do xóa bài *</label>
@@ -1899,6 +1926,10 @@
             document.getElementById('detail-unit').innerText = item.spec ? item.spec.toUpperCase() : 'ĐẶC SẢN NÔNG NGHIỆP';
 
             document.getElementById('detail-desc').innerText = item.desc;
+            const rawPhone = String(item.phone || '0974288781').replace(/\D/g, '');
+const phoneText = rawPhone.length === 10 ? `${rawPhone.slice(0, 4)}.${rawPhone.slice(4, 7)}.${rawPhone.slice(7)}` : rawPhone;
+document.getElementById('detail-phone-text').innerText = phoneText;
+document.getElementById('detail-phone-link').href = `tel:${rawPhone}`;
 
             const galleryBox = document.getElementById('detail-gallery');
             if (imgList.length > 1) {
@@ -2214,6 +2245,7 @@ function renderAdminTable() {
 function openDeleteRequestModal(id) {
     const item = ocopDatabase.find(i => i.id == id);
     if (!item) return;
+        /* Hàm dưới nhét id vào ô ẩn của form  */
     document.getElementById('del-product-id').value = id;
     document.getElementById('del-product-title').value = item.title;
     ['del-name', 'del-phone', 'del-email', 'del-proof', 'del-reason'].forEach(x => document.getElementById(x).value = '');
@@ -2221,10 +2253,11 @@ function openDeleteRequestModal(id) {
     document.getElementById('modal-delete-request').classList.remove('hidden');
 }
 function closeDeleteRequestModal() { document.getElementById('modal-delete-request').classList.add('hidden'); }
-
+/* Hàm gửi dữ liệu lên server khi có yêu cầu xóa */
 async function handleDeleteRequestSubmit(e) {
     e.preventDefault();
     const fd = new FormData();
+      /* Khi gửi form, id đó được đưa lên server với tên product_id  */
     fd.append('product_id', document.getElementById('del-product-id').value);
     fd.append('requester_name', document.getElementById('del-name').value.trim());
     fd.append('requester_phone', document.getElementById('del-phone').value.trim());
@@ -2234,13 +2267,14 @@ async function handleDeleteRequestSubmit(e) {
     const f = document.getElementById('del-proof-image').files[0];
     if (f) fd.append('proof_image', f);
     try {
+                                                   /* lệnh thữ hiện gửi lênh server */
         const res = await fetch('api_extra.php?action=delete_request_add', { method: 'POST', body: fd });
         const j = await res.json();
         if (j.status !== 'success') { showToast(j.message || 'Gửi yêu cầu thất bại!', 'error'); return; }
         closeDeleteRequestModal();
         await loadExtraInfo();
         renderProducerTable();
-        showToast('Đã gửi yêu cầu xóa bài! Quản Trị Viên sẽ xác minh và phản hồi.');
+        showToast('Đã gửi yêu cầu xóa ! Quản Trị Viên sẽ xác minh và phản hồi.');
     } catch (err) { showToast('Không kết nối được máy chủ!', 'error'); }
 }
 
@@ -2248,6 +2282,7 @@ async function renderDeleteRequests() {
     const tbody = document.getElementById('admin-delete-table');
     if (!tbody) return;
     try {
+                                                     /* hiện danh sách yêu cầu xóa */
         const res = await fetch('api_extra.php?action=delete_request_list');
         const j = await res.json();
         const list = j.data || [];
@@ -2260,7 +2295,7 @@ async function renderDeleteRequests() {
                 <td class="py-4 px-6 font-bold text-slate-800">${r.product_title || '(đã xóa)'}<p class="text-[11px] font-normal text-slate-500">${r.product_producer || ''}</p></td>
                 <td class="py-4 px-6 text-slate-600">${r.requester_name}<p class="text-[11px] text-slate-500">${r.requester_phone}${r.requester_email ? '<br>' + r.requester_email : ''}</p></td>
                 <td class="py-4 px-6 text-slate-600 max-w-xs whitespace-pre-line">${r.proof_info}
-                    ${r.proof_image ? `<img src="${r.proof_image}" onclick="openZoomModal('${r.proof_image}')" class="mt-2 w-20 h-20 object-cover rounded-xl border border-slate-200 cursor-pointer">` : ''}
+                   ${r.proof_image ? `<div class="flex flex-wrap gap-1.5 mt-2">${r.proof_image.split(',').map((u, i, arr) => `<img src="${u}" onclick="openZoomModal(${JSON.stringify(arr).replace(/"/g, '&quot;')}, ${i})" class="w-16 h-16 object-cover rounded-xl border border-slate-200 cursor-pointer hover:border-emerald-500">`).join('')}</div>` : ''}
                 </td>
                 <td class="py-4 px-6 text-slate-600 max-w-xs whitespace-pre-line">${r.reason}</td>
                 <td class="py-4 px-6 text-center space-x-2 whitespace-nowrap">
@@ -2269,16 +2304,17 @@ async function renderDeleteRequests() {
                 </td>
             </tr>`).join('');
     } catch (err) {
-        tbody.innerHTML = `<tr><td colspan="5" class="text-center py-8 text-slate-400">Không tải được yêu cầu xóa bài.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="5" class="text-center py-8 text-slate-400">Không tải được yêu cầu xóa .</td></tr>`;
     }
 }
 
 async function decideDeleteRequest(id, decision) {
     const msg = decision === 'APPROVED'
         ? 'Xác nhận XÓA VĨNH VIỄN sản phẩm này khỏi hệ thống?'
-        : 'Từ chối yêu cầu xóa bài này?';
+        : 'Từ chối yêu cầu xóa này?';
     if (!confirm(msg)) return;
     try {
+                                                       /* đồng ý xóa */
         const res = await fetch('api_extra.php?action=delete_request_decide', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
@@ -2324,9 +2360,11 @@ function submitDeleteReject() {
 }
 
 async function decideDeleteRequest(id, decision, reason = '') {
+     /* ---- từ chối yêu cầu xóa ---- */
     if (decision === 'REJECTED' && !reason) { openDeleteRejectModal(id); return; }
     if (decision === 'APPROVED' && !confirm('Xác nhận XÓA VĨNH VIỄN sản phẩm này khỏi hệ thống?')) return;
     try {
+                                                     
         const res = await fetch('api_extra.php?action=delete_request_decide', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
@@ -2371,6 +2409,7 @@ function renderProducerTable() {
             : '';
         const delBtn = hasDelPending
             ? `<span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-500 text-[10px] font-black uppercase">Đang chờ xóa</span>`
+                       /* ---- chuyền id sản phẩm á ---- */
             : `<button onclick="openDeleteRequestModal(${item.id})" class="text-slate-400 hover:text-rose-600 font-bold text-xs ml-3">Yêu cầu xóa</button>`;
 
         return `
@@ -2578,5 +2617,611 @@ loadDatabase = async function () {
         document.querySelector('header .cursor-pointer').setAttribute('onclick', "switchTab('home')");
         */
     </script>
+    <script>
+async function handleLoginSubmit(e) {
+    e.preventDefault();
+    const username = document.getElementById('login-username').value.trim();
+    const password = document.getElementById('login-password').value;
+
+    try {
+        const res = await fetch('api_auth.php', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ username, password })
+        });
+        const j = await res.json();
+
+        if (j.status !== 'success') {
+            showToast(j.message || 'Đăng nhập thất bại!', 'error');
+            return;
+        }
+
+        // Kiểm tra đúng vai trò với tab đang chọn
+        if (j.user.role !== selectedLoginRole) {
+            showToast('Tài khoản này không thuộc vai trò đã chọn!', 'error');
+            return;
+        }
+
+        currentUser = { username: j.user.name, role: j.user.role };
+        finishLogin(j.user.role);
+    } catch (err) {
+        showToast('Không kết nối được máy chủ!', 'error');
+    }
+}
+</script>
+<!-- ===================== ĐĂNG KÝ DOANH NGHIỆP ===================== -->
+
+<!-- MODAL: CHƯA ĐĂNG KÝ -> HƯỚNG DẪN -->
+<div id="modal-need-business" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative border border-slate-100">
+        <button onclick="closeNeedBusiness()" class="absolute right-5 top-5 text-slate-400 hover:text-slate-600 text-lg"><i class="fa-solid fa-xmark"></i></button>
+        <div class="w-14 h-14 bg-amber-50 text-amber-500 rounded-2xl flex items-center justify-center mx-auto mb-3 text-2xl"><i class="fa-solid fa-triangle-exclamation"></i></div>
+        <h3 id="nb-title" class="text-xl font-black text-slate-900 text-center">Tài khoản chưa đăng ký chủ doanh nghiệp</h3>
+        <p id="nb-text" class="text-xs text-slate-600 mt-2 text-center leading-relaxed"></p>
+        <div id="nb-guide" class="mt-4 p-4 bg-emerald-50 border border-emerald-100 rounded-2xl text-[11px] text-emerald-900 leading-relaxed">
+            <p class="font-extrabold mb-1">Hướng dẫn đăng ký:</p>
+            <ol class="list-decimal pl-4 space-y-0.5">
+                <li>Bấm nút <b>"Đến trang đăng ký"</b> bên dưới.</li>
+                <li>Điền thông tin doanh nghiệp / hộ kinh doanh.</li>
+                <li>Tải ảnh giấy phép kinh doanh và giấy chứng nhận OCOP.</li>
+                <li>Gửi hồ sơ và chờ Quản trị viên xác minh.</li>
+                <li>Sau khi được duyệt, bạn có thể đăng sản phẩm mới.</li>
+            </ol>
+        </div>
+        <div class="pt-5 flex justify-end space-x-3 text-xs">
+            <button type="button" onclick="closeNeedBusiness()" class="px-5 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold">Đóng</button>
+            <button id="nb-btn" type="button" onclick="goToBusinessRegister()" class="px-6 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold">Đến trang đăng ký</button>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL: FORM ĐĂNG KÝ DOANH NGHIỆP -->
+<div id="modal-business" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl relative border border-slate-100 max-h-[92vh] overflow-y-auto custom-scrollbar">
+        <button onclick="closeBusinessModal()" class="absolute right-5 top-5 text-slate-400 hover:text-slate-600 text-lg"><i class="fa-solid fa-xmark"></i></button>
+        <h3 class="text-xl font-black text-slate-900">Đăng Ký Chủ Doanh Nghiệp</h3>
+        <p class="text-xs text-slate-500 mt-1 mb-5">Cung cấp thông tin và giấy tờ để Quản trị viên xác minh. Chỉ sau khi được duyệt bạn mới đăng được sản phẩm.</p>
+
+        <form onsubmit="handleBusinessSubmit(event)" class="space-y-4 text-xs">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                    <label class="block font-bold text-slate-700 mb-1">Tên doanh nghiệp / HTX / hộ kinh doanh *</label>
+                    <input type="text" id="biz-name" required class="w-full px-4 py-3 rounded-2xl border border-slate-200 focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                </div>
+                <div>
+                    <label class="block font-bold text-slate-700 mb-1">Loại hình *</label>
+                    <select id="biz-type" required class="w-full px-4 py-3 rounded-2xl border border-slate-200 bg-white font-bold text-slate-700 focus:ring-2 focus:ring-emerald-500">
+                        <option></option>
+                        <option>Hợp tác xã</option>
+                        <option>Tổ hợp tác</option>
+                        <option>Doanh nghiệp (Công ty)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                    <label class="block font-bold text-slate-700 mb-1"> Số giấy phép kinh doanh *</label>
+                    <input type="text" id="biz-license-no" required class="w-full px-4 py-3 rounded-2xl border border-slate-200 focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                </div>
+                <div>
+                    <label class="block font-bold text-slate-700 mb-1">Người đại diện *</label>
+                    <input type="text" id="biz-rep" required class="w-full px-4 py-3 rounded-2xl border border-slate-200 focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                    <label class="block font-bold text-slate-700 mb-1">Số điện thoại *</label>
+                    <input type="tel" id="biz-phone" required class="w-full px-4 py-3 rounded-2xl border border-slate-200 focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                </div>
+                <div>
+                    <label class="block font-bold text-slate-700 mb-1">Email</label>
+                    <input type="email" id="biz-email" class="w-full px-4 py-3 rounded-2xl border border-slate-200 focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div class="sm:col-span-2">
+                    <label class="block font-bold text-slate-700 mb-1">Địa chỉ cơ sở sản xuất *</label>
+                    <input type="text" id="biz-address" required placeholder="Số nhà, xã/phường, huyện/thị xã..." class="w-full px-4 py-3 rounded-2xl border border-slate-200 focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                </div>
+                <div>
+                    <label class="block font-bold text-slate-700 mb-1">Tỉnh thành *</label>
+                    <select id="biz-province" required class="w-full px-4 py-3 rounded-2xl border border-slate-200 bg-white font-bold text-slate-700 focus:ring-2 focus:ring-emerald-500">
+                        <option value="Vĩnh Long">Vĩnh Long</option>
+                        <option value="Trà Vinh">Trà Vinh</option>
+                        <option value="Bến Tre">Bến Tre</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="p-4 bg-emerald-50/60 border border-emerald-100 rounded-2xl space-y-4">
+                <p class="font-extrabold text-slate-900">Thông tin chứng nhận OCOP</p>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div class="sm:col-span-2">
+                        <label class="block font-bold text-slate-700 mb-1">Tên sản phẩm được chứng nhận OCOP *</label>
+                        <input type="text" id="biz-ocop-product" required class="w-full px-4 py-3 rounded-2xl border border-slate-200 bg-white focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">Hạng sao *</label>
+                        <select id="biz-ocop-rank" required class="w-full px-4 py-3 rounded-2xl border border-slate-200 bg-white font-bold text-slate-700 focus:ring-2 focus:ring-emerald-500">
+                            <option value="5 sao">5 sao</option>
+                            <option value="4 sao">4 sao</option>
+                            <option value="3 sao">3 sao</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label class="block font-bold text-slate-700 mb-1">Số giấy chứng nhận OCOP *</label>
+                    <input type="text" id="biz-ocop-cert-no" required class="w-full px-4 py-3 rounded-2xl border border-slate-200 bg-white focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                </div>
+            </div>
+
+            <div class="space-y-3">
+                <p class="font-extrabold text-slate-900">Hình ảnh giấy tờ <span class="font-normal text-slate-400">(JPG/PNG/WEBP, mỗi ảnh ≤ 3MB)</span></p>
+                <div>
+                    <label class="block font-bold text-slate-700 mb-1">Giấy phép kinh doanh / Giấy chứng nhận HTX *</label>
+                    <input type="file" id="biz-license-img" accept="image/jpeg,image/png,image/webp" required class="w-full px-4 py-3 rounded-2xl border border-dashed border-emerald-300 bg-emerald-50/40">
+                </div>
+                <div>
+                    <label class="block font-bold text-slate-700 mb-1">Giấy chứng nhận sản phẩm OCOP *</label>
+                    <input type="file" id="biz-ocop-img" accept="image/jpeg,image/png,image/webp" required class="w-full px-4 py-3 rounded-2xl border border-dashed border-emerald-300 bg-emerald-50/40">
+                </div>
+                <div>
+                    <label class="block font-bold text-slate-700 mb-1">CCCD người đại diện <span class="font-normal text-slate-400">(không bắt buộc, có thể che số)</span></label>
+                    <input type="file" id="biz-id-img" accept="image/jpeg,image/png,image/webp" class="w-full px-4 py-3 rounded-2xl border border-dashed border-emerald-300 bg-emerald-50/40">
+                </div>
+                <div>
+                    <label class="block font-bold text-slate-700 mb-1">Hình ảnh cơ sở sản xuất / sản phẩm thực tế <span class="font-normal text-slate-400">(tối đa 3 ảnh, không bắt buộc)</span></label>
+                    <input type="file" id="biz-place-img" accept="image/jpeg,image/png,image/webp" multiple class="w-full px-4 py-3 rounded-2xl border border-dashed border-emerald-300 bg-emerald-50/40">
+                </div>
+            </div>
+
+            <div class="pt-2 flex justify-end space-x-3">
+                <button type="button" onclick="closeBusinessModal()" class="px-5 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold">Hủy</button>
+                <button id="biz-submit-btn" type="submit" class="px-6 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold shadow-md shadow-emerald-600/20">Gửi hồ sơ đăng ký</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+/* ---------- Đăng nhập: lưu thêm tên tài khoản (account) để biết NSX nào ---------- */
+async function handleLoginSubmit(e) {
+    e.preventDefault();
+    const username = document.getElementById('login-username').value.trim();
+    const password = document.getElementById('login-password').value;
+    try {
+        const res = await fetch('api_auth.php', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ username, password })
+        });
+        const j = await res.json();
+        if (j.status !== 'success') { showToast(j.message || 'Đăng nhập thất bại!', 'error'); return; }
+        if (j.user.role !== selectedLoginRole) { showToast('Tài khoản này không thuộc vai trò đã chọn!', 'error'); return; }
+        currentUser = { username: j.user.name, role: j.user.role, account: j.user.username };
+        finishLogin(j.user.role);
+    } catch (err) {
+        showToast('Không kết nối được máy chủ!', 'error');
+    }
+}
+
+function bizEsc(s) {
+    return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+async function fetchBizStatus() {
+    const acc = currentUser && currentUser.account;
+    if (!acc) return { reg_status: 'NOACCOUNT' };
+    try {
+        const r = await fetch('api_business.php?action=status&account=' + encodeURIComponent(acc));
+        const j = await r.json();
+        if (j.status === 'success') return j;
+    } catch (e) {}
+    return { reg_status: 'ERROR' };
+}
+
+/* ---------- Chặn tải sản phẩm mới nếu chưa đăng ký / chưa được duyệt ---------- */
+const _openAddProductOriginal = openAddProductModal;
+openAddProductModal = async function () {
+    /* ---------- ktra nsx có đki doanh nghiệp chưa ---------- */
+    const s = await fetchBizStatus();
+    if (s.reg_status === 'APPROVED') { _openAddProductOriginal(); return; }
+    if (s.reg_status === 'NOACCOUNT') { showToast('Vui lòng đăng xuất và đăng nhập lại để tiếp tục.', 'info'); return; }
+    if (s.reg_status === 'ERROR') { showToast('Không kiểm tra được trạng thái đăng ký, thử lại sau!', 'error'); return; }
+    showNeedBusiness(s);
+};
+
+function showNeedBusiness(s) {
+    const title = document.getElementById('nb-title');
+    const text = document.getElementById('nb-text');
+    const guide = document.getElementById('nb-guide');
+    const btn = document.getElementById('nb-btn');
+    guide.classList.remove('hidden');
+    btn.classList.remove('hidden');
+    btn.innerText = 'Đến trang đăng ký';
+
+    if (s.reg_status === 'PENDING') {
+        title.innerText = 'Hồ sơ đăng ký đang chờ duyệt';
+        text.innerText = 'Hồ sơ đăng ký chủ doanh nghiệp của bạn đang được Quản trị viên xác minh. Bạn sẽ đăng được sản phẩm sau khi hồ sơ được duyệt.';
+        guide.classList.add('hidden');
+        btn.classList.add('hidden');
+    } else if (s.reg_status === 'REJECTED') {
+        title.innerText = 'Hồ sơ đăng ký bị từ chối';
+        text.innerText = 'Lý do: ' + (s.reason || 'Không có ghi chú') + '. Vui lòng chỉnh sửa và gửi lại hồ sơ.';
+        btn.innerText = 'Đăng ký lại';
+    } else {
+        title.innerText = 'Tài khoản chưa đăng ký chủ doanh nghiệp';
+        text.innerText = 'Bạn cần đăng ký doanh nghiệp / hộ kinh doanh và được duyệt trước khi tải sản phẩm mới lên.';
+    }
+    document.getElementById('modal-need-business').classList.remove('hidden');
+}
+function closeNeedBusiness() { document.getElementById('modal-need-business').classList.add('hidden'); }
+function goToBusinessRegister() { closeNeedBusiness(); openBusinessModal(); }
+
+function openBusinessModal() { document.getElementById('modal-business').classList.remove('hidden'); }
+function closeBusinessModal() { document.getElementById('modal-business').classList.add('hidden'); }
+
+/* ---------- Gửi form đăng ký ---------- */
+async function handleBusinessSubmit(e) {
+    e.preventDefault();
+    const acc = currentUser && currentUser.account;
+    if (!acc) { showToast('Vui lòng đăng xuất và đăng nhập lại!', 'info'); return; }
+
+    const places = document.getElementById('biz-place-img').files;
+    if (places.length > 3) { showToast('Chỉ được chọn tối đa 3 ảnh cơ sở!', 'error'); return; }
+
+    const fd = new FormData();
+    fd.append('account', acc);
+    fd.append('business_name', document.getElementById('biz-name').value.trim());
+    fd.append('business_type', document.getElementById('biz-type').value);
+    fd.append('license_number', document.getElementById('biz-license-no').value.trim());
+    fd.append('representative', document.getElementById('biz-rep').value.trim());
+    fd.append('phone', document.getElementById('biz-phone').value.trim());
+    fd.append('email', document.getElementById('biz-email').value.trim());
+    fd.append('address', document.getElementById('biz-address').value.trim());
+    fd.append('province', document.getElementById('biz-province').value);
+    fd.append('ocop_product', document.getElementById('biz-ocop-product').value.trim());
+    fd.append('ocop_rank', document.getElementById('biz-ocop-rank').value);
+    fd.append('ocop_cert_number', document.getElementById('biz-ocop-cert-no').value.trim());
+    fd.append('license_image', document.getElementById('biz-license-img').files[0]);
+    fd.append('ocop_image', document.getElementById('biz-ocop-img').files[0]);
+    const idf = document.getElementById('biz-id-img').files[0];
+    if (idf) fd.append('id_image', idf);
+    [...places].forEach(f => fd.append('place_images[]', f));
+
+    const btn = document.getElementById('biz-submit-btn');
+    btn.disabled = true; btn.innerText = 'Đang gửi...';
+    try {
+        const r = await fetch('api_business.php?action=submit', { method: 'POST', body: fd });
+        const j = await r.json();
+        if (j.status !== 'success') { showToast(j.message || 'Gửi thất bại!', 'error'); return; }
+        closeBusinessModal();
+        e.target.reset();
+        showToast('Đã gửi! Vui lòng chờ Quản trị viên xác minh.');
+        loadBusinessCard();
+    } catch (err) {
+        showToast('Không kết nối được máy chủ!', 'error');
+    } finally {
+        btn.disabled = false; btn.innerText = 'Gửi';
+    }
+}
+
+/* ---------- Thẻ trạng thái đăng ký trong trang Nhà Sản Xuất ---------- */
+async function loadBusinessCard() {
+    const section = document.getElementById('view-producer');
+    if (!section) return;
+    let card = document.getElementById('biz-card');
+    if (!card) {
+        card = document.createElement('div');
+        card.id = 'biz-card';
+        card.className = 'mb-6';
+        section.children[0].insertAdjacentElement('afterend', card);
+    }
+    const s = await fetchBizStatus();
+    const d = s.data || {};
+    let html = '';
+    if (s.reg_status === 'APPROVED') {
+        html = `<div class="p-5 rounded-3xl bg-emerald-50 border border-emerald-200 flex items-center space-x-4">
+            <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-xl"><i class="fa-solid fa-circle-check"></i></div>
+            <div><p class="text-sm font-black text-slate-900">Đã đăng ký doanh nghiệp: ${bizEsc(d.business_name)}</p>
+            <p class="text-xs text-slate-600">Hồ sơ đã được duyệt. Bạn có thể tải sản phẩm mới lên.</p></div></div>`;
+    } else if (s.reg_status === 'PENDING') {
+        html = `<div class="p-5 rounded-3xl bg-amber-50 border border-amber-200 flex items-center space-x-4">
+            <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-xl"><i class="fa-solid fa-hourglass-half"></i></div>
+            <div><p class="text-sm font-black text-slate-900">Hồ sơ đăng ký chủ doanh nghiệp đang chờ duyệt</p>
+            <p class="text-xs text-slate-600">Quản trị viên sẽ xác minh hồ sơ "${bizEsc(d.business_name)}" của bạn.</p></div></div>`;
+    } else if (s.reg_status === 'REJECTED') {
+        html = `<div class="p-5 rounded-3xl bg-rose-50 border border-rose-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-start space-x-4">
+            <div class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center text-xl flex-shrink-0"><i class="fa-solid fa-circle-xmark"></i></div>
+            <div><p class="text-sm font-black text-slate-900">Hồ sơ đăng ký bị từ chối</p>
+            <p class="text-xs text-rose-800 whitespace-pre-line"><b>Lý do:</b> ${bizEsc(s.reason || 'Không có ghi chú')}</p></div></div>
+            <button onclick="openBusinessModal()" class="px-5 py-3 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs whitespace-nowrap">Đăng ký lại</button></div>`;
+    } else if (s.reg_status === 'NONE') {
+        html = `<div class="p-5 rounded-3xl bg-amber-50 border border-amber-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-start space-x-4">
+            <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-xl flex-shrink-0"><i class="fa-solid fa-triangle-exclamation"></i></div>
+            <div><p class="text-sm font-black text-slate-900">Tài khoản chưa đăng ký chủ doanh nghiệp doanh</p>
+            <p class="text-xs text-slate-600">Bạn cần đăng ký doanh nghiệp và được duyệt mới có thể tải sản phẩm mới lên.</p></div></div>
+            <button onclick="openBusinessModal()" class="px-5 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs whitespace-nowrap"><i class="fa-solid fa-file-signature mr-1.5"></i>Đăng ký doanh nghiệp</button></div>`;
+    }
+    card.innerHTML = html;
+}
+
+const _renderProducerTableBeforeBiz = renderProducerTable;
+renderProducerTable = function () {
+    _renderProducerTableBeforeBiz();
+    loadBusinessCard();
+};
+
+/* ---------- Admin: duyệt hồ sơ đăng ký chủ doanh nghiệp ---------- */
+async function loadBusinessAdmin() {
+    const adminSection = document.getElementById('view-admin');
+    if (!adminSection) return;
+    let box = document.getElementById('biz-admin-box');
+    if (!box) {
+        box = document.createElement('div');
+        box.id = 'biz-admin-box';
+        box.className = 'bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden mb-8';
+        box.innerHTML = `
+            <div class="p-5 border-b border-slate-100 bg-slate-50/50 flex items-center justify-between">
+                <h3 class="font-bold text-slate-800 text-sm">Hồ Sơ Đăng Ký Chủ Doanh Nghiệp</h3>
+                <span class="text-xs text-amber-700 bg-amber-50 font-bold px-3 py-1 rounded-full">Cần xác minh</span>
+            </div>
+            <div class="overflow-x-auto"><table class="w-full text-left border-collapse">
+                <thead><tr class="bg-slate-100/70 text-[11px] font-extrabold text-slate-500 uppercase tracking-wider border-b border-slate-200">
+                    <th class="py-4 px-6">Doanh nghiệp</th><th class="py-4 px-6">Đại diện / Liên hệ</th>
+                    <th class="py-4 px-6">Chứng nhận OCOP</th><th class="py-4 px-6">Giấy tờ</th>
+                    <th class="py-4 px-6 text-center">Xử lý</th></tr></thead>
+                <tbody id="biz-admin-table" class="divide-y divide-slate-100 text-xs font-medium"></tbody>
+            </table></div>`;
+        const last = adminSection.querySelector(':scope > .flex.justify-end');
+        if (last) adminSection.insertBefore(box, last); else adminSection.appendChild(box);
+    }
+    const tbody = document.getElementById('biz-admin-table');
+    try {
+        const r = await fetch('api_business.php?action=list_pending');
+        const j = await r.json();
+        const list = j.data || [];
+        if (!list.length) {
+            tbody.innerHTML = `<tr><td colspan="5" class="text-center py-8 text-slate-400">Hiện không có hồ sơ đăng ký doanh nghiệp nào chờ duyệt.</td></tr>`;
+            return;
+        }
+        tbody.innerHTML = list.map(b => {
+            const imgs = [b.license_image, b.ocop_image, b.id_image, ...(b.place_images ? b.place_images.split(',') : [])].filter(Boolean);
+            const imgsJson = JSON.stringify(imgs).replace(/"/g, '&quot;');
+            return `<tr class="hover:bg-slate-50/80 transition align-top">
+                <td class="py-4 px-6 font-bold text-slate-800">${bizEsc(b.business_name)}
+                    <p class="text-[11px] font-normal text-slate-500">${bizEsc(b.business_type)} • MST/GPKD: ${bizEsc(b.license_number)}</p>
+                    <p class="text-[11px] font-normal text-slate-500">${bizEsc(b.address)} (${bizEsc(b.province)})</p>
+                    <p class="text-[11px] font-normal text-slate-400">Tài khoản: ${bizEsc(b.account)}</p></td>
+                <td class="py-4 px-6 text-slate-600">${bizEsc(b.representative)}
+                    <p class="text-[11px] text-slate-500">${bizEsc(b.phone)}${b.email ? '<br>' + bizEsc(b.email) : ''}</p></td>
+                <td class="py-4 px-6 text-slate-600">${bizEsc(b.ocop_product)}
+                    <p class="text-[11px] text-amber-600 font-bold">${bizEsc(b.ocop_rank)}</p>
+                    <p class="text-[11px] text-slate-500">Số GCN: ${bizEsc(b.ocop_cert_number)}</p></td>
+                <td class="py-4 px-6"><div class="flex flex-wrap gap-1.5 max-w-[180px]">
+                    ${imgs.map((u, i) => `<img src="${bizEsc(u)}" onclick="openZoomModal(${imgsJson}, ${i})" class="w-12 h-12 object-cover rounded-xl border border-slate-200 cursor-pointer hover:border-emerald-500">`).join('')}
+                </div></td>
+                <td class="py-4 px-6 text-center space-x-2 whitespace-nowrap">
+                    <button onclick="decideBusiness(${b.id}, 'APPROVED')" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[11px]">Duyệt</button>
+                    <button onclick="decideBusiness(${b.id}, 'REJECTED')" class="px-3.5 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-[11px]">Từ chối</button>
+                </td></tr>`;
+        }).join('');
+    } catch (err) {
+        tbody.innerHTML = `<tr><td colspan="5" class="text-center py-8 text-slate-400">Không tải được hồ sơ đăng ký.</td></tr>`;
+    }
+}
+
+async function decideBusiness(id, decision) {
+    let reason = '';
+    if (decision === 'REJECTED') {
+        reason = (prompt('Nhập lý do từ chối hồ sơ (sẽ hiển thị cho nhà sản xuất):') || '').trim();
+        if (!reason) { showToast('Vui lòng nhập lý do từ chối!', 'error'); return; }
+    } else if (!confirm('Xác nhận duyệt hồ sơ đăng ký doanh nghiệp này?')) return;
+    try {
+        const r = await fetch('api_business.php?action=decide', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ id, decision, reason })
+        });
+        const j = await r.json();
+        if (j.status !== 'success') { showToast(j.message || 'Lỗi xử lý!', 'error'); return; }
+        showToast(decision === 'APPROVED' ? 'Đã duyệt hồ sơ đăng ký doanh nghiệp.' : 'Đã từ chối hồ sơ đăng ký.', 'info');
+        loadBusinessAdmin();
+    } catch (err) { showToast('Không kết nối được máy chủ!', 'error'); }
+}
+
+const _renderAdminTableBeforeBiz = renderAdminTable;
+renderAdminTable = function () {
+    _renderAdminTableBeforeBiz();
+    loadBusinessAdmin();
+};
+</script>
+<script>
+/* ===== Thêm sản phẩm: chọn tối đa 5 ảnh, cộng dồn ===== */
+let selectedAddFiles = [];
+const MAX_IMAGES = 5;
+const MAX_IMG_SIZE = 3 * 1024 * 1024;
+
+function previewAddImages() {
+    const input = document.getElementById('add-image-files');
+    for (const f of input.files) {
+        if (selectedAddFiles.length >= MAX_IMAGES) { showToast('Chỉ được chọn tối đa 5 ảnh!', 'error'); break; }
+        if (!['image/jpeg', 'image/png', 'image/webp'].includes(f.type)) { showToast('"' + f.name + '" không phải ảnh JPG/PNG/WEBP!', 'error'); continue; }
+        if (f.size > MAX_IMG_SIZE) { showToast('"' + f.name + '" vượt quá 3MB!', 'error'); continue; }
+        if (selectedAddFiles.some(x => x.name === f.name && x.size === f.size && x.lastModified === f.lastModified)) continue;
+        selectedAddFiles.push(f);
+    }
+    input.value = '';
+    renderAddPreview();
+}
+
+function removeAddImage(i) {
+    selectedAddFiles.splice(i, 1);
+    renderAddPreview();
+}
+
+function renderAddPreview() {
+    const box = document.getElementById('add-image-preview');
+    box.innerHTML = selectedAddFiles.map((f, i) => `
+        <div class="relative">
+            <img src="${URL.createObjectURL(f)}" class="w-16 h-16 object-cover rounded-xl border border-slate-200">
+            <button type="button" onclick="removeAddImage(${i})" class="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-rose-600 text-white text-[10px] flex items-center justify-center shadow"><i class="fa-solid fa-xmark"></i></button>
+        </div>`).join('') +
+        `<span class="self-center text-[11px] font-bold text-slate-500">${selectedAddFiles.length}/${MAX_IMAGES} ảnh</span>`;
+}
+
+/* Mở form thì xóa ảnh cũ */
+const _openAddProductBeforeImg = openAddProductModal;
+openAddProductModal = async function () {
+    selectedAddFiles = [];
+    renderAddPreview();
+    return _openAddProductBeforeImg.apply(this, arguments);
+};
+
+/* Gửi hồ sơ: dùng danh sách ảnh đã chọn */
+async function handleAddProductSubmit(e) {
+    e.preventDefault();
+    const urlImg = document.getElementById('add-image').value.trim();
+    if (selectedAddFiles.length + (urlImg ? 1 : 0) > MAX_IMAGES) { showToast('Tổng số ảnh tối đa là 5!', 'error'); return; }
+
+    let imgs = [];
+    if (selectedAddFiles.length) {
+        /* đóng gói các file ảnh đã chọn */
+        const fd = new FormData();
+        selectedAddFiles.forEach(f => fd.append('images[]', f));
+        try {
+            /* ra lệnh cho server bt cần phải làm gì */   /* gửi ảnh và lệnh  */
+            const r = await fetch('api_extra.php?action=upload', { method: 'POST', body: fd });
+            const j = await r.json();
+            if (j.status !== 'success') { showToast(j.message || 'Lỗi tải ảnh lên!', 'error'); return; }
+            /* nhận về danh sách mà đg dẫn ảnh đã lưu */
+            imgs = j.files;
+        } catch (err) { showToast('Không tải được ảnh, vui lòng thử lại!', 'error'); return; }
+    }
+    if (urlImg) imgs.push(urlImg);
+    if (!imgs.length) { showToast('Vui lòng thêm ít nhất 1 hình ảnh sản phẩm!', 'error'); return; }
+ /* đóng gói các thông tin từ form thêm sp ocop mới */
+    const newItem = {
+        id: Date.now(),
+        title: document.getElementById('add-title').value.trim(),
+        province: document.getElementById('add-province').value,
+        rank: document.getElementById('add-rank').value,
+        producer: document.getElementById('add-producer').value.trim(),
+        location: document.getElementById('add-location').value.trim(),
+        img: imgs.length === 1 ? imgs[0] : imgs,
+        desc: document.getElementById('add-desc').value.trim() || 'Sản phẩm OCOP chất lượng cao được đăng ký bởi cơ sở địa phương.',
+        status: 'PENDING',
+          owner: currentUser ? currentUser.account : ''
+    };
+
+    fetch('api.php?action=add', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(newItem)
+    })
+    .then(res => res.json())
+    .then(async resData => {
+        if (resData.status === 'success') {
+            await loadDatabase();
+            closeAddProductModal();
+            selectedAddFiles = [];
+            renderAddPreview();
+            document.getElementById('add-image').value = '';
+            renderProducerTable();
+            updateAdminStats();
+            showToast('Đã gửi hồ sơ kèm hình ảnh! Bài đăng đang chờ Admin duyệt.');
+        } else {
+            alert('Lỗi lưu vào MySQL: ' + (resData.message || 'Không xác định'));
+        }
+    });
+}
+</script>
+<script>
+/* ===== Nhà Sản Xuất chỉ thấy sản phẩm của chính tài khoản mình ===== */
+const _renderProducerTableAll = renderProducerTable;
+renderProducerTable = function () {
+    const full = ocopDatabase;
+    const acc = currentUser ? String(currentUser.account || '').toLowerCase() : '';
+    ocopDatabase = full.filter(i => acc && String(i.owner || '').toLowerCase() === acc);
+    try {
+        _renderProducerTableAll();
+    } finally {
+        ocopDatabase = full;   // trả lại đủ 45 sản phẩm cho các trang khác
+    }
+    if (!ocopDatabase.some(i => acc && String(i.owner || '').toLowerCase() === acc)) {
+        document.getElementById('producer-items-table').innerHTML =
+            `<tr><td colspan="6" class="text-center py-8 text-slate-400">Bạn chưa có sản phẩm nào.</td></tr>`;
+    }
+};
+</script>
+<script>
+/* ===== Yêu cầu xóa: chọn tối đa 5 ảnh minh chứng, cộng dồn ===== */
+let selectedDelFiles = [];
+
+function previewDelImages() {
+    const input = document.getElementById('del-proof-image');
+    for (const f of input.files) {
+        if (selectedDelFiles.length >= MAX_IMAGES) { showToast('Chỉ được chọn tối đa 5 ảnh!', 'error'); break; }
+        if (!['image/jpeg', 'image/png', 'image/webp'].includes(f.type)) { showToast('"' + f.name + '" không phải ảnh JPG/PNG/WEBP!', 'error'); continue; }
+        if (f.size > MAX_IMG_SIZE) { showToast('"' + f.name + '" vượt quá 3MB!', 'error'); continue; }
+        if (selectedDelFiles.some(x => x.name === f.name && x.size === f.size && x.lastModified === f.lastModified)) continue;
+        selectedDelFiles.push(f);
+    }
+    input.value = '';
+    renderDelPreview();
+}
+
+function removeDelImage(i) {
+    selectedDelFiles.splice(i, 1);
+    renderDelPreview();
+}
+
+function renderDelPreview() {
+    const box = document.getElementById('del-image-preview');
+    box.innerHTML = selectedDelFiles.map((f, i) => `
+        <div class="relative">
+            <img src="${URL.createObjectURL(f)}" class="w-16 h-16 object-cover rounded-xl border border-slate-200">
+            <button type="button" onclick="removeDelImage(${i})" class="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-rose-600 text-white text-[10px] flex items-center justify-center shadow"><i class="fa-solid fa-xmark"></i></button>
+        </div>`).join('') +
+        `<span class="self-center text-[11px] font-bold text-slate-500">${selectedDelFiles.length}/${MAX_IMAGES} ảnh</span>`;
+}
+
+/* Mở form thì xóa ảnh cũ */
+const _openDeleteRequestOriginal = openDeleteRequestModal;
+openDeleteRequestModal = function (id) {
+    selectedDelFiles = [];
+    renderDelPreview();
+    _openDeleteRequestOriginal(id);
+};
+
+/* Gửi yêu cầu xóa: gửi tất cả ảnh đã chọn */
+async function handleDeleteRequestSubmit(e) {
+    e.preventDefault();
+    const fd = new FormData();
+    fd.append('product_id', document.getElementById('del-product-id').value);
+    fd.append('requester_name', document.getElementById('del-name').value.trim());
+    fd.append('requester_phone', document.getElementById('del-phone').value.trim());
+    fd.append('requester_email', document.getElementById('del-email').value.trim());
+    fd.append('proof_info', document.getElementById('del-proof').value.trim());
+    fd.append('reason', document.getElementById('del-reason').value.trim());
+    selectedDelFiles.forEach(f => fd.append('proof_image[]', f));
+    try {
+        const res = await fetch('api_extra.php?action=delete_request_add', { method: 'POST', body: fd });
+        const j = await res.json();
+        if (j.status !== 'success') { showToast(j.message || 'Gửi yêu cầu thất bại!', 'error'); return; }
+        closeDeleteRequestModal();
+        selectedDelFiles = [];
+        renderDelPreview();
+        await loadExtraInfo();
+        renderProducerTable();
+        showToast('Đã gửi yêu cầu xóa! Quản Trị Viên sẽ xác minh và phản hồi.');
+    } catch (err) { showToast('Không kết nối được máy chủ!', 'error'); }
+}
+</script>
 </body>
 </html>

@@ -21,11 +21,11 @@ if ($u === '' || $p === '') {
     exit;
 }
 
-$st = $pdo->prepare("SELECT * FROM users WHERE username = ? AND password = ? LIMIT 1");
-$st->execute([$u, $p]);
+$st = $pdo->prepare("SELECT * FROM users WHERE username = ? LIMIT 1");
+$st->execute([$u]);
 $row = $st->fetch();
 
-if (!$row) {
+if (!$row || !hash_equals($row['password'], hash('sha256', $row['username'] . ':' . $p))) {
     echo json_encode(['status'=>'error','message'=>'Sai tên tài khoản hoặc mật khẩu!'], JSON_UNESCAPED_UNICODE);
     exit;
 }
